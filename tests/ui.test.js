@@ -62,6 +62,8 @@ test('renders and wires the main game flow', async () => {
   };
   const savedState = () => JSON.parse(storage.get('dorfpfad-save-v2'));
 
+  click({ action: 'walk-to', stop: 'wood' });
+  assert.match(app.innerHTML, /Der Wald raschelt!/);
   click({ action: 'gather' });
   assert.equal(savedState().resources.wood, 7);
   assert.equal(savedState().actions, 5);

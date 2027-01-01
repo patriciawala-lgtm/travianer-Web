@@ -1262,12 +1262,262 @@ footer {
   }
 }
 
+.comic-panel {
+  background: #fff8e7;
+}
+
+.comic-heading {
+  align-items: center;
+}
+
+.comic-world {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 48vw, 600px);
+  overflow: hidden;
+  background: #8ed8f8;
+  border: 5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+.comic-world-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.comic-caption {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 8px 12px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: "Arial Black", "Trebuchet MS", sans-serif;
+  font-size: 0.85rem;
+  transform: rotate(-2deg);
+}
+
+.hero-character {
+  position: absolute;
+  z-index: 4;
+  width: clamp(74px, 9vw, 116px);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  will-change: left, top;
+}
+
+.hero-sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(3px 4px 0 rgba(39, 33, 60, 0.18));
+}
+
+.hero-character.facing-left .hero-sprite {
+  transform: scaleX(-1);
+}
+
+.hero-body,
+.hero-leg,
+.hero-arm {
+  transform-box: fill-box;
+}
+
+.hero-body {
+  transform-origin: center bottom;
+}
+
+.hero-leg,
+.hero-arm {
+  transform-origin: top center;
+}
+
+.hero-speech {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 220px;
+  padding: 9px 12px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.25;
+  text-align: center;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.hero-speech::after {
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  content: "";
+  border-top: 13px solid var(--ink);
+  border-right: 9px solid transparent;
+  border-left: 9px solid transparent;
+  transform: translateX(-50%);
+}
+
+.hero-character.is-walking .hero-body {
+  animation: hero-bob 280ms infinite alternate;
+}
+
+.hero-character.is-walking .hero-leg-front {
+  animation: hero-step 280ms infinite alternate;
+}
+
+.hero-character.is-walking .hero-leg-back {
+  animation: hero-step-back 280ms infinite alternate;
+}
+
+.hero-character.is-walking .hero-arm-front {
+  animation: hero-step-back 280ms infinite alternate;
+}
+
+.hero-character.is-walking .hero-arm-back {
+  animation: hero-step 280ms infinite alternate;
+}
+
+.walk-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0 10px;
+  font-size: 0.9rem;
+}
+
+.walk-help span {
+  color: #6c6178;
+  text-align: right;
+}
+
+.walk-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.walk-stop {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 6px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.walk-stop:hover {
+  background: #f0e5ff;
+  transform: translateY(-2px);
+}
+
+.walk-stop.selected {
+  background: #fff0b8;
+  transform: translateY(-3px);
+  box-shadow: 3px 6px 0 var(--ink);
+}
+
+.walk-stop > span {
+  font-size: 1.65rem;
+}
+
+.walk-stop strong {
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.walk-stop small {
+  color: #6c6178;
+  font-size: 0.68rem;
+}
+
+.comic-panel .action-card {
+  background: #fff0d2;
+  border-style: solid;
+}
+
+.theme-sunset .comic-world {
+  filter: sepia(0.15) saturate(1.2);
+}
+
+@keyframes hero-step {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(22deg); }
+}
+
+@keyframes hero-step-back {
+  from { transform: rotate(22deg); }
+  to { transform: rotate(-22deg); }
+}
+
+@keyframes hero-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+@media (max-width: 1000px) {
+  .walk-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .comic-world {
+    height: 360px;
+    border-radius: 14px;
+  }
+
+  .hero-speech {
+    max-width: 150px;
+    padding: 7px 8px;
+    font-size: 0.68rem;
+  }
+
+  .comic-caption {
+    top: 8px;
+    left: 8px;
+    font-size: 0.68rem;
+  }
+
+  .walk-help {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .walk-help span {
+    text-align: left;
+  }
+
+  .walk-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -2039,11 +2289,25 @@ const TABS = [
   { id: 'rewards', label: 'Prämien', icon: '🎁' }
 ];
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+const WALK_STOPS = [
+  { id: 'home', label: 'Zuhause', icon: '🏠', x: 10, y: 72, type: 'tab', target: 'house', speech: 'Hier ist es am schönsten!' },
+  { id: 'wood', label: 'Flüsterwald', icon: '🌲', x: 24, y: 55, type: 'spot', target: 'wood', speech: 'Der Wald raschelt!' },
+  { id: 'ore', label: 'Klingende Höhle', icon: '⛏️', x: 38, y: 72, type: 'spot', target: 'ore', speech: 'Da glitzert etwas!' },
+  { id: 'grain', label: 'Sonnenfeld', icon: '🌾', x: 52, y: 54, type: 'spot', target: 'grain', speech: 'Goldige Halme!' },
+  { id: 'clay', label: 'Lehmkuhle', icon: '🧱', x: 66, y: 72, type: 'spot', target: 'clay', speech: 'Lehm für neue Ideen!' },
+  { id: 'market', label: 'Marktplatz', icon: '⚖️', x: 80, y: 54, type: 'tab', target: 'market', speech: 'Zeit zu feilschen!' },
+  { id: 'tavern', label: 'Taverne', icon: '🍺', x: 92, y: 72, type: 'tab', target: 'tavern', speech: 'Ein Becherspiel?' }
+];
 
 const app = document.querySelector('#app');
 let state = loadGame();
 let activeTab = 'village';
 let selectedSpot = 'wood';
+let activeStop = 'home';
+let heroPosition = { x: 10, y: 72 };
+let heroFacing = 1;
+let heroMessage = WALK_STOPS[0].speech;
+let walking = null;
 let notice = null;
 let noticeTimer;
 
@@ -2053,6 +2317,115 @@ function escapeHtml(value) {
 
 function disabled(condition) {
   return condition ? 'disabled' : '';
+}
+
+function cancelWalk() {
+  if (walking) {
+    window.cancelAnimationFrame?.(walking.rafId);
+    walking = null;
+  }
+}
+
+function arriveAtStop(journey) {
+  if (walking && walking !== journey) return;
+  const stop = journey.stop;
+  walking = null;
+  heroPosition = { x: stop.x, y: stop.y };
+  activeStop = stop.id;
+  heroMessage = stop.speech;
+  if (stop.type === 'tab') {
+    activeTab = stop.target;
+  } else {
+    selectedSpot = stop.target;
+    activeTab = 'village';
+  }
+  render();
+}
+
+function walkToStop(stopId) {
+  const stop = WALK_STOPS.find((entry) => entry.id === stopId);
+  if (!stop) return;
+  cancelWalk();
+  activeTab = 'village';
+  heroMessage = `Unterwegs zu ${stop.label}!`;
+  render();
+
+  const start = { ...heroPosition };
+  const targetIndex = WALK_STOPS.indexOf(stop);
+  const currentIndex = Math.max(0, WALK_STOPS.findIndex((entry) => entry.id === activeStop));
+  const direction = targetIndex >= currentIndex ? 1 : -1;
+  const waypoints = [start];
+  if (currentIndex === targetIndex) {
+    waypoints.push({ x: stop.x, y: stop.y });
+  } else {
+    for (let index = currentIndex + direction; ; index += direction) {
+      const waypoint = WALK_STOPS[index];
+      waypoints.push({ x: waypoint.x, y: waypoint.y });
+      if (index === targetIndex) break;
+    }
+  }
+  const lengths = waypoints.slice(1).map((waypoint, index) => {
+    return Math.hypot(waypoint.x - waypoints[index].x, waypoint.y - waypoints[index].y);
+  });
+  const distance = lengths.reduce((total, length) => total + length, 0);
+  if (distance < 0.5) {
+    arriveAtStop({ stop });
+    return;
+  }
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  if (reducedMotion || typeof window.requestAnimationFrame !== 'function') {
+    arriveAtStop({ stop });
+    return;
+  }
+
+  const journey = {
+    stop,
+    waypoints,
+    lengths,
+    distance,
+    startedAt: null,
+    duration: Math.max(450, Math.min(3000, distance * 35)),
+    rafId: 0
+  };
+  walking = journey;
+
+  const frame = (time) => {
+    if (walking !== journey) return;
+    if (journey.startedAt === null) journey.startedAt = time;
+    const progress = Math.min(1, (time - journey.startedAt) / journey.duration);
+    const eased = progress < 0.5
+      ? 2 * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+    let remaining = eased * journey.distance;
+    let segment = 0;
+    while (segment < journey.lengths.length - 1 && remaining > journey.lengths[segment]) {
+      remaining -= journey.lengths[segment];
+      segment += 1;
+    }
+    const from = journey.waypoints[segment];
+    const to = journey.waypoints[segment + 1];
+    const localProgress = journey.lengths[segment] === 0 ? 1 : remaining / journey.lengths[segment];
+    heroPosition = {
+      x: from.x + (to.x - from.x) * localProgress,
+      y: from.y + (to.y - from.y) * localProgress
+    };
+    heroFacing = to.x >= from.x ? 1 : -1;
+
+    const hero = document.querySelector('#hero-character');
+    if (hero) {
+      hero.style.left = `${heroPosition.x}%`;
+      hero.style.top = `${heroPosition.y}%`;
+      hero.classList.toggle('facing-left', heroFacing < 0);
+      hero.classList.add('is-walking');
+    }
+
+    if (progress < 1) {
+      journey.rafId = window.requestAnimationFrame(frame);
+    } else {
+      arriveAtStop(journey);
+    }
+  };
+  journey.rafId = window.requestAnimationFrame(frame);
 }
 
 function loadGame() {
@@ -2084,11 +2457,12 @@ function saveGame() {
 
 function showNotice(text, type = 'success') {
   notice = { text, type };
+  heroMessage = text;
   render();
   window.clearTimeout(noticeTimer);
   noticeTimer = window.setTimeout(() => {
     notice = null;
-    render();
+    if (!walking) render();
   }, 4500);
 }
 
@@ -2190,37 +2564,126 @@ function renderTabs() {
   `;
 }
 
-function villageIllustration() {
+function heroCharacter() {
   return `
-    <div class="village-scene">
-      <svg viewBox="0 0 800 250" role="img" aria-label="Ein buntes Comic-Dorf mit Haus, Bäumen und Sonnenfeld">
-        <rect width="800" height="250" fill="#bfe8ff"/>
-        <circle cx="680" cy="55" r="38" fill="#ffd45c" stroke="#27213c" stroke-width="5"/>
-        <g fill="#ffffff" stroke="#27213c" stroke-width="4">
-          <path d="M85 65c5-24 40-27 50-8 20-15 48 2 43 24H75c-8-5-5-14 10-16z"/>
-          <path d="M470 48c5-20 34-23 43-7 17-12 40 2 36 20h-88c-7-4-4-11 9-13z"/>
-        </g>
-        <path d="M0 175 Q130 120 260 175 T520 165 T800 170 V250 H0Z" fill="#8bd17c" stroke="#27213c" stroke-width="5"/>
-        <path d="M510 250 Q540 195 650 170 Q710 155 800 165 V250Z" fill="#f5cf58" stroke="#27213c" stroke-width="5"/>
-        <g stroke="#27213c" stroke-width="5" stroke-linejoin="round">
-          <path d="M185 180V100l75-58 75 58v80z" fill="#fff1c7"/>
-          <path d="M160 110l100-78 100 78z" fill="#e96b5b"/>
-          <rect x="232" y="130" width="50" height="50" rx="4" fill="#7a4dbb"/>
-          <rect x="198" y="112" width="25" height="25" fill="#8ed8f8"/>
-          <path d="M350 180v-65l55-42 55 42v65z" fill="#ffcfda"/>
-          <path d="M335 122l70-55 70 55z" fill="#7a4dbb"/>
-          <rect x="390" y="140" width="32" height="40" fill="#55b8d9"/>
-        </g>
-        <g stroke="#27213c" stroke-width="5">
-          <path d="M95 180v-65M705 180v-70"/>
-          <circle cx="95" cy="90" r="48" fill="#4fae67"/>
-          <circle cx="705" cy="85" r="52" fill="#4fae67"/>
-        </g>
-        <g fill="#e96b5b" stroke="#27213c" stroke-width="3">
-          <circle cx="75" cy="80" r="8"/><circle cx="115" cy="100" r="8"/><circle cx="690" cy="70" r="8"/><circle cx="725" cy="100" r="8"/>
+    <div id="hero-character" class="hero-character ${heroFacing < 0 ? 'facing-left' : ''}" style="left: ${heroPosition.x}%; top: ${heroPosition.y}%" aria-hidden="true">
+      <div class="hero-speech">${escapeHtml(heroMessage)}</div>
+      <svg class="hero-sprite" viewBox="0 0 100 160">
+        <ellipse class="hero-shadow" cx="50" cy="148" rx="31" ry="8" fill="rgba(39, 33, 60, 0.25)"/>
+        <g class="hero-body" stroke="#27213c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <g class="hero-leg hero-leg-back">
+            <path d="M43 105 L37 137" fill="none"/>
+            <path d="M37 137 L24 137" fill="none" stroke-width="7"/>
+          </g>
+          <g class="hero-leg hero-leg-front">
+            <path d="M57 105 L63 137" fill="none"/>
+            <path d="M63 137 L76 137" fill="none" stroke-width="7"/>
+          </g>
+          <g class="hero-arm hero-arm-back"><path d="M33 70 L16 96" fill="none" stroke-width="9"/></g>
+          <path d="M31 62 Q50 51 69 62 L66 108 Q50 118 34 108Z" fill="#7a4dbb"/>
+          <path d="M34 91 L66 91" fill="none" stroke="#ffd45c" stroke-width="7"/>
+          <g class="hero-arm hero-arm-front"><path d="M67 70 L84 96" fill="none" stroke="#f4b78a" stroke-width="9"/></g>
+          <circle cx="50" cy="37" r="24" fill="#f4b78a"/>
+          <path d="M27 35 Q25 10 50 10 Q75 10 73 35 Q62 24 52 25 Q39 30 27 35Z" fill="#5b361f"/>
+          <circle cx="41" cy="39" r="2.5" fill="#27213c" stroke="none"/>
+          <circle cx="59" cy="39" r="2.5" fill="#27213c" stroke="none"/>
+          <path d="M43 49 Q50 55 58 48" fill="none" stroke-width="3"/>
+          <path d="M30 61 Q50 72 70 61 L66 73 Q50 80 34 72Z" fill="#ffd45c"/>
         </g>
       </svg>
-      <span class="scene-character" aria-hidden="true">🧑‍🌾</span>
+    </div>
+  `;
+}
+
+function villageIllustration() {
+  return `
+    <div class="comic-world">
+      <svg class="comic-world-art" viewBox="0 0 1200 600" preserveAspectRatio="none" role="img" aria-label="Eine große originale Comic-Dorfwelt mit Haus, Wald, Höhle, Feld, Lehmkuhle, Markt und Taverne">
+        <defs>
+          <linearGradient id="comic-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8ed8f8"/>
+            <stop offset="1" stop-color="#e8f7ff"/>
+          </linearGradient>
+          <pattern id="comic-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.5" fill="#27213c" opacity="0.12"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="600" fill="url(#comic-sky)"/>
+        <rect width="1200" height="600" fill="url(#comic-dots)"/>
+        <g stroke="#27213c" stroke-width="5" stroke-linecap="round">
+          <circle cx="1080" cy="82" r="48" fill="#ffd45c"/>
+          <path d="M1080 15V0M1080 164v-18M1013 82h-18M1165 82h-18M1032 34l-13-13M1141 143l-13-13M1128 34l13-13M1019 143l13-13" fill="none"/>
+        </g>
+        <g fill="#ffffff" stroke="#27213c" stroke-width="5">
+          <path d="M90 100c8-35 55-38 70-12 28-20 70 4 58 38H70c-12-8-7-22 20-26z"/>
+          <path d="M720 82c7-28 44-30 56-10 22-16 56 3 47 30H704c-10-6-6-17 16-20z"/>
+        </g>
+        <path d="M0 330 L170 150 L310 330 L470 120 L680 330 L850 170 L1040 330 L1200 190 V430 H0Z" fill="#b7a4d8" stroke="#27213c" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M0 360 Q160 260 330 355 T660 340 T990 350 T1200 330 V600 H0Z" fill="#8bd17c" stroke="#27213c" stroke-width="6"/>
+        <path d="M0 470 Q200 390 400 470 T800 455 T1200 460 V600 H0Z" fill="#63ba70" stroke="#27213c" stroke-width="6"/>
+        <path d="M120 432 L288 330 L456 432 L624 324 L792 432 L960 324 L1104 432" fill="none" stroke="#27213c" stroke-width="76" stroke-linecap="round"/>
+        <path d="M120 432 L288 330 L456 432 L624 324 L792 432 L960 324 L1104 432" fill="none" stroke="#f5d78e" stroke-width="62" stroke-linecap="round"/>
+        <path d="M120 432 L288 330 L456 432 L624 324 L792 432 L960 324 L1104 432" fill="none" stroke="#fff4d6" stroke-width="4" stroke-dasharray="16 20" stroke-linecap="round"/>
+        <g stroke="#27213c" stroke-width="6" stroke-linejoin="round">
+          <path d="M45 390V260l85-70 85 70v130z" fill="#fff1c7"/>
+          <path d="M25 270l105-90 105 90z" fill="#e96b5b"/>
+          <rect x="105" y="320" width="50" height="70" rx="5" fill="#7a4dbb"/>
+          <rect x="55" y="285" width="32" height="32" fill="#8ed8f8"/>
+          <rect x="155" y="285" width="32" height="32" fill="#8ed8f8"/>
+          <path d="M165 205v-55h28v75" fill="#e96b5b"/>
+        </g>
+        <g font-family="Trebuchet MS, sans-serif" font-size="20" font-weight="900" text-anchor="middle" fill="#27213c">
+          <text x="130" y="245">ZUHAUSE</text>
+          <text x="288" y="210">FLÜSTERWALD</text>
+          <text x="456" y="245">HÖHLE</text>
+          <text x="624" y="230">SONNENFELD</text>
+          <text x="792" y="535">LEHMKUHLE</text>
+          <text x="960" y="220">MARKT</text>
+          <text x="1080" y="245">TAVERNE</text>
+        </g>
+        <g stroke="#27213c" stroke-width="6">
+          <path d="M235 365v-95M300 350v-110M350 380v-80"/>
+          <circle cx="235" cy="245" r="58" fill="#4fae67"/>
+          <circle cx="300" cy="215" r="68" fill="#63ba70"/>
+          <circle cx="350" cy="280" r="50" fill="#4fae67"/>
+          <circle cx="215" cy="230" r="7" fill="#e96b5b" stroke-width="3"/>
+          <circle cx="320" cy="200" r="7" fill="#ffd45c" stroke-width="3"/>
+        </g>
+        <g stroke="#27213c" stroke-width="6" stroke-linejoin="round">
+          <path d="M385 390l70-145 85 145z" fill="#9b8aa7"/>
+          <path d="M430 390v-65q25-35 50 0v65z" fill="#27213c"/>
+          <path d="M405 285l50-40 45 40" fill="none" stroke="#d9cbe4"/>
+        </g>
+        <g stroke="#27213c" stroke-width="4" fill="none">
+          <path d="M520 410q105-70 210 0M530 445q95-65 190 0M545 480q80-55 160 0" stroke="#f5d78e" stroke-width="18"/>
+          <path d="M550 390v-55M580 380v-70M610 370v-75M640 375v-70M670 385v-55" stroke="#4fae67" stroke-width="8"/>
+          <path d="M545 335l10-18 10 18M575 310l10-18 10 18M605 295l10-18 10 18M635 305l10-18 10 18M665 330l10-18 10 18" fill="#ffd45c"/>
+        </g>
+        <ellipse cx="792" cy="485" rx="95" ry="45" fill="#b97855" stroke="#27213c" stroke-width="6"/>
+        <ellipse cx="792" cy="480" rx="65" ry="25" fill="#d99a73" stroke="#27213c" stroke-width="4"/>
+        <g stroke="#27213c" stroke-width="6" stroke-linejoin="round">
+          <path d="M875 365v-120h170v120z" fill="#fff1c7"/>
+          <path d="M855 245h210l-25-65H880z" fill="#ffcfda"/>
+          <path d="M880 180l20 65M930 180l10 65M980 180l-5 65M1030 180l-20 65" stroke="#7a4dbb" stroke-width="18"/>
+          <rect x="900" y="300" width="120" height="65" fill="#b97855"/>
+          <circle cx="925" cy="315" r="12" fill="#e96b5b"/>
+          <circle cx="960" cy="315" r="12" fill="#ffd45c"/>
+          <circle cx="995" cy="315" r="12" fill="#8bd17c"/>
+        </g>
+        <g stroke="#27213c" stroke-width="6" stroke-linejoin="round">
+          <path d="M1010 400V265l75-60 75 60v135z" fill="#ffcfda"/>
+          <path d="M990 275l95-80 95 80z" fill="#7a4dbb"/>
+          <rect x="1045" y="325" width="45" height="75" fill="#55b8d9"/>
+          <rect x="1015" y="290" width="25" height="25" fill="#ffd45c"/>
+          <rect x="1100" y="290" width="25" height="25" fill="#ffd45c"/>
+          <path d="M1130 225v-55h25v75" fill="#7a4dbb"/>
+        </g>
+        <g fill="#ffd45c" stroke="#27213c" stroke-width="3">
+          <circle cx="45" cy="520" r="8"/><circle cx="180" cy="550" r="8"/><circle cx="420" cy="540" r="8"/><circle cx="920" cy="550" r="8"/><circle cx="1150" cy="520" r="8"/>
+        </g>
+      </svg>
+      <div class="comic-caption">DORFPFAD · TAG ${state.day}</div>
+      ${heroCharacter()}
     </div>
   `;
 }
@@ -2228,32 +2691,26 @@ function villageIllustration() {
 function renderVillage() {
   const spot = GATHER_SPOTS[selectedSpot];
   const yieldAmount = getGatherYield(state, selectedSpot);
+  const atSelectedSpot = activeStop === selectedSpot;
   return `
-    <section class="panel welcome-panel">
-      <div>
-        <p class="eyebrow">Tag ${state.day} in Dorfpfad</p>
-        <h2>Willkommen, ${escapeHtml(state.player.name)}!</h2>
-        <span class="title-badge">🏅 ${escapeHtml(state.rewards.title)}</span>
-        <p>Als ${PROFESSION_MAP[state.player.profession].name} hast du heute ${state.actions} von ${getMaxActions(state)} Aktionen. Was möchtest du erleben?</p>
+    <section class="panel comic-panel">
+      <div class="section-heading comic-heading">
+        <div><p class="eyebrow">Tag ${state.day} · ${PROFESSION_MAP[state.player.profession].name}</p><h2>Willkommen, ${escapeHtml(state.player.name)}!</h2><span class="title-badge">🏅 ${escapeHtml(state.rewards.title)}</span></div>
+        <button class="button secondary" data-action="end-day">🌙 Tag beenden</button>
       </div>
-      <button class="button secondary" data-action="end-day">🌙 Tag beenden</button>
-    </section>
-    <section class="panel">
-      <div class="section-heading"><div><p class="eyebrow">Kleine Welt, große Pläne</p><h2>Dein Dorf</h2></div></div>
       ${villageIllustration()}
-      <div class="location-grid">
-        ${Object.entries(GATHER_SPOTS).map(([key, location]) => `
-          <button class="location-card ${selectedSpot === key ? 'selected' : ''}" data-action="select-spot" data-spot="${key}" aria-pressed="${selectedSpot === key}">
-            <span class="location-icon" aria-hidden="true">${location.icon}</span>
-            <strong>${location.name}</strong>
-            <span>${RESOURCES[key].name}</span>
+      <div class="walk-help"><strong>Wohin soll ${escapeHtml(state.player.name)} laufen?</strong><span>Wähle ein Ziel. Die Figur läuft sichtbar dorthin; Sammeln ist vor Ort möglich.</span></div>
+      <div class="walk-grid">
+        ${WALK_STOPS.map((stop) => `
+          <button class="walk-stop ${activeStop === stop.id ? 'selected' : ''}" data-action="walk-to" data-stop="${stop.id}" aria-pressed="${activeStop === stop.id}">
+            <span aria-hidden="true">${stop.icon}</span><strong>${stop.label}</strong><small>${stop.type === 'spot' ? 'Sammelort' : 'Besuchen'}</small>
           </button>
         `).join('')}
       </div>
       <div class="action-card">
         <div><span class="action-icon" aria-hidden="true">${spot.icon}</span></div>
-        <div class="action-copy"><h3>${spot.name}</h3><p>${spot.description}</p><strong>Nächste Ausbeute: ${yieldAmount} ${RESOURCES[selectedSpot].name}</strong></div>
-        <button class="button primary" data-action="gather" ${disabled(state.actions < 1 || state.needs.energy < 6)}>1 Aktion · ${spot.verb}</button>
+        <div class="action-copy"><h3>${spot.name}</h3><p>${spot.description}</p><strong>${atSelectedSpot ? `Nächste Ausbeute: ${yieldAmount} ${RESOURCES[selectedSpot].name}` : 'Laufe zuerst mit der Figur zu diesem Sammelort.'}</strong></div>
+        <button class="button primary" data-action="gather" ${disabled(!atSelectedSpot || state.actions < 1 || state.needs.energy < 6)}>${atSelectedSpot ? `1 Aktion · ${spot.verb}` : 'Erst zum Ort laufen'}</button>
       </div>
     </section>
   `;
@@ -2480,14 +2937,20 @@ app.addEventListener('click', (event) => {
   if (!button || button.disabled) return;
   const action = button.dataset.action;
 
-  if (action === 'tab') {
-    activeTab = button.dataset.tab;
-    notice = null;
-    render();
+  if (action === 'walk-to') {
+    walkToStop(button.dataset.stop);
     return;
   }
-  if (action === 'select-spot') {
-    selectedSpot = button.dataset.spot;
+
+  cancelWalk();
+  if (action === 'tab') {
+    activeTab = button.dataset.tab;
+    const stop = WALK_STOPS.find((entry) => entry.type === 'tab' && entry.target === activeTab);
+    if (stop) {
+      activeStop = stop.id;
+      heroPosition = { x: stop.x, y: stop.y };
+      heroMessage = stop.speech;
+    }
     notice = null;
     render();
     return;
@@ -2503,6 +2966,11 @@ app.addEventListener('click', (event) => {
     }
     state = null;
     activeTab = 'village';
+    selectedSpot = 'wood';
+    activeStop = 'home';
+    heroPosition = { x: 10, y: 72 };
+    heroFacing = 1;
+    heroMessage = WALK_STOPS[0].speech;
     notice = null;
     window.clearTimeout(noticeTimer);
     render();

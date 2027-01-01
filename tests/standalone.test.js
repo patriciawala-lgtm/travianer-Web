@@ -60,6 +60,13 @@ test('builds one self-contained playable HTML file', () => {
 
   listeners.click({
     target: {
+      closest: () => ({ dataset: { action: 'walk-to', stop: 'wood' }, disabled: false })
+    }
+  });
+  assert.match(app.innerHTML, /Der Wald raschelt!/);
+
+  listeners.click({
+    target: {
       closest: () => ({ dataset: { action: 'gather' }, disabled: false })
     }
   });

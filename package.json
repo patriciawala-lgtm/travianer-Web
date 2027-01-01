@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8080 --bind 127.0.0.1",
-    "check": "node --check src/main.js"
+    "build": "node scripts/build-standalone.js",
+    "check": "node --check src/game/data.js && node --check src/game/engine.js && node --check src/main.js && node --check scripts/build-standalone.js && node --check tests/game.test.js && node --check tests/ui.test.js && node --check tests/standalone.test.js && node --check tests/migration.test.js && node --check tests/walking.test.js",
+    "test": "npm run build && node --test tests/*.test.js"
   }
 }

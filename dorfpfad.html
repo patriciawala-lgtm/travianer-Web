@@ -1,0 +1,2532 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7a4dbb">
+    <meta name="description" content="Dorfpfad – ein eigenständiges Browser-Abenteuer im Comic-Stil.">
+    <title>Dorfpfad – Dein Dorfabenteuer</title>
+    <style>
+:root {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #27213c;
+  background: #fff4d6;
+  font-synthesis: none;
+  --ink: #27213c;
+  --paper: #fffdf4;
+  --cream: #fff4d6;
+  --purple: #7a4dbb;
+  --purple-dark: #59318e;
+  --yellow: #ffd45c;
+  --coral: #e96b5b;
+  --green: #4fae67;
+  --blue: #55b8d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(122, 77, 187, 0.09) 2px, transparent 2.5px) 0 0 / 28px 28px,
+    linear-gradient(135deg, #fff7df, #f7edff);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 4px solid #1c8bb5;
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+.brand,
+.button,
+.tab-button {
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+h3 {
+  margin-bottom: 8px;
+}
+
+.start-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.start-card {
+  width: min(920px, 100%);
+  padding: clamp(24px, 5vw, 48px);
+  text-align: center;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.start-logo {
+  font-size: 4.5rem;
+  line-height: 1;
+  filter: drop-shadow(4px 4px 0 rgba(39, 33, 60, 0.18));
+}
+
+.eyebrow {
+  margin-bottom: 6px;
+  color: var(--purple-dark);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.start-card h1 {
+  margin: 4px 0 12px;
+  color: var(--purple);
+  font-family: "Arial Black", "Trebuchet MS", sans-serif;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  line-height: 1;
+  text-shadow: 3px 3px 0 var(--yellow), 5px 5px 0 var(--ink);
+}
+
+.start-intro {
+  max-width: 680px;
+  margin: 24px auto;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.start-form {
+  display: grid;
+  gap: 18px;
+  text-align: left;
+}
+
+.field-label,
+.start-form legend {
+  font-weight: 900;
+}
+
+.start-form input[type="text"],
+.start-form input:not([type]) {
+  width: 100%;
+}
+
+#player-name {
+  padding: 12px 14px;
+  color: var(--ink);
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.start-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.start-form legend {
+  margin-bottom: 10px;
+}
+
+.profession-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.profession-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 14px;
+  text-align: center;
+  background: #ffffff;
+  border: 3px solid #c9bed8;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.profession-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple);
+}
+
+.profession-card:has(input:checked) {
+  background: #f0e5ff;
+  border-color: var(--purple);
+  box-shadow: 4px 4px 0 var(--purple);
+}
+
+.profession-card input {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--purple);
+}
+
+.profession-card span:last-child {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.profession-icon {
+  font-size: 2.8rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 15px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 900;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease, filter 100ms ease;
+}
+
+.button:hover:not(:disabled),
+.tab-button:hover,
+.location-card:hover,
+.cup-button:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translate(-1px, -1px);
+}
+
+.button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.button:disabled,
+.cup-button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button.primary {
+  color: #ffffff;
+  background: var(--purple);
+}
+
+.button.secondary {
+  background: var(--yellow);
+}
+
+.button.ghost {
+  background: transparent;
+  box-shadow: none;
+}
+
+.button.small {
+  min-height: 36px;
+  padding: 7px 11px;
+  font-size: 0.88rem;
+}
+
+.button.big {
+  min-height: 54px;
+  margin-top: 4px;
+  font-size: 1.15rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.save-hint {
+  margin: 18px 0 0;
+  color: #665d73;
+  font-size: 0.85rem;
+}
+
+.game-shell {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+}
+
+.brand > span {
+  font-size: 2.5rem;
+}
+
+.brand small {
+  display: block;
+  color: #6c6178;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.day-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 8px 13px;
+  background: #f0e5ff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.resource-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 16px 0 10px;
+}
+
+.resource-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.9rem;
+}
+
+.resource-item > span:first-child {
+  font-size: 1.5rem;
+}
+
+.resource-item strong {
+  font-size: 1.05rem;
+}
+
+.needs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 13px 16px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+}
+
+.need-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+}
+
+.need-track {
+  height: 13px;
+  overflow: hidden;
+  background: #e7dfd2;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.need-fill {
+  display: block;
+  height: 100%;
+  border-right: 2px solid rgba(39, 33, 60, 0.35);
+  transition: width 200ms ease;
+}
+
+.need-fill.hunger {
+  background: var(--coral);
+}
+
+.need-fill.energy {
+  background: var(--blue);
+}
+
+.need-fill.fun {
+  background: var(--purple);
+}
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 16px 0;
+}
+
+.tab-button {
+  position: relative;
+  padding: 10px 15px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.tab-button.active {
+  color: #ffffff;
+  background: var(--ink);
+}
+
+.badge {
+  display: inline-grid;
+  min-width: 22px;
+  min-height: 22px;
+  place-items: center;
+  margin-left: 5px;
+  padding: 0 5px;
+  color: #ffffff;
+  background: var(--coral);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.notice {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.notice.success {
+  background: #dff4d8;
+}
+
+.notice.error {
+  background: #ffe0dc;
+}
+
+.content {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 24px);
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.welcome-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #f0e5ff;
+}
+
+.welcome-panel p:last-child {
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2,
+.section-heading p {
+  margin-bottom: 0;
+}
+
+.panel-intro {
+  line-height: 1.5;
+}
+
+.house-badge {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  background: #f0e5ff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.village-scene {
+  position: relative;
+  overflow: hidden;
+  background: #bfe8ff;
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+}
+
+.village-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene-character {
+  position: absolute;
+  bottom: 3%;
+  left: 48%;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  filter: drop-shadow(3px 3px 0 rgba(39, 33, 60, 0.25));
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.location-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.location-card.selected {
+  background: #fff0b8;
+  transform: translateY(-3px);
+  box-shadow: 3px 6px 0 var(--ink);
+}
+
+.location-card span:last-child {
+  color: #6c6178;
+  font-size: 0.8rem;
+}
+
+.location-icon {
+  font-size: 2.2rem;
+}
+
+.action-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #e8f6ff;
+  border: 3px dashed var(--ink);
+  border-radius: 16px;
+}
+
+.action-icon {
+  font-size: 3rem;
+}
+
+.action-copy h3,
+.action-copy p {
+  margin-bottom: 5px;
+}
+
+.action-copy p {
+  line-height: 1.4;
+}
+
+.house-actions {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 18px;
+  background: #fff0d2;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+}
+
+.house-actions p {
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.house-portrait {
+  font-size: 4rem;
+}
+
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.upgrade-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 16px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+}
+
+.upgrade-card.owned {
+  background: #e5f5df;
+}
+
+.upgrade-card p {
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.upgrade-icon {
+  margin-bottom: 8px;
+  font-size: 2.6rem;
+}
+
+.cost-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.cost {
+  padding: 4px 7px;
+  background: #f1eadb;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.cost.missing {
+  color: #9b2f2f;
+  background: #ffe0dc;
+}
+
+.market-list {
+  display: grid;
+}
+
+.market-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 4px;
+  border-bottom: 2px dashed #c8bdab;
+}
+
+.market-row:last-child {
+  border-bottom: 0;
+}
+
+.market-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.market-name > span {
+  font-size: 2rem;
+}
+
+.market-name small {
+  display: block;
+  margin-top: 3px;
+  color: #6c6178;
+}
+
+.market-prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.tavern-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.tavern-copy {
+  padding: 20px;
+  background: #f0e5ff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  line-height: 1.5;
+}
+
+.tavern-icon {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 3.5rem;
+}
+
+.cup-game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 12px;
+  padding: 20px 10px 10px;
+}
+
+.cup-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 8px 18px;
+  background: #ffcfda;
+  border: 4px solid var(--ink);
+  border-radius: 16px 16px 26px 26px;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.cup-button:nth-child(2) {
+  background: #d7f0ff;
+  transform: translateY(-12px);
+}
+
+.cup-button:nth-child(2):hover:not(:disabled) {
+  transform: translate(-1px, -13px);
+}
+
+.cup-button span {
+  font-size: 3.4rem;
+}
+
+.quest-list {
+  display: grid;
+  gap: 12px;
+}
+
+.quest-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 15px;
+}
+
+.quest-card.ready {
+  background: #fff4c7;
+}
+
+.quest-card.claimed {
+  background: #e5f5df;
+  opacity: 0.72;
+}
+
+.quest-marker {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  color: #ffffff;
+  background: var(--purple);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.quest-copy h3,
+.quest-copy p {
+  margin-bottom: 5px;
+}
+
+.quest-copy p {
+  line-height: 1.4;
+}
+
+.quest-copy strong {
+  font-size: 0.86rem;
+}
+
+.quest-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-weight: 900;
+}
+
+.log-panel {
+  background: #fff9e9;
+}
+
+.log-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-list li {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 2px dashed #d8cdb8;
+}
+
+.log-list li:last-child {
+  border-bottom: 0;
+}
+
+.log-list span {
+  color: var(--purple-dark);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.log-list p {
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+footer {
+  padding: 12px 0 28px;
+  color: #5f566d;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px;
+  color: #ffffff;
+  background: var(--ink);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (max-width: 1000px) {
+  .upgrade-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .resource-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .house-actions,
+  .action-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .house-actions .button-row,
+  .action-card .button {
+    grid-column: 1 / -1;
+  }
+
+  .market-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .market-prices {
+    grid-row: 2;
+  }
+
+  .market-row .button-row {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (max-width: 720px) {
+  .game-shell {
+    padding: 10px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .day-chip {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .topbar .button {
+    margin-left: auto;
+  }
+
+  .resource-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .resource-item {
+    justify-content: flex-start;
+  }
+
+  .needs-bar,
+  .profession-grid,
+  .tavern-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .location-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .welcome-panel,
+  .section-heading {
+    flex-direction: column;
+  }
+
+  .welcome-panel .button {
+    width: 100%;
+  }
+
+  .house-actions,
+  .action-card {
+    grid-template-columns: 1fr;
+  }
+
+  .house-portrait,
+  .action-card > div:first-child {
+    text-align: center;
+  }
+
+  .house-actions .button-row,
+  .action-card .button {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .market-row {
+    grid-template-columns: 1fr;
+  }
+
+  .market-prices,
+  .market-row .button-row {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .quest-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .quest-progress {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cup-game {
+    gap: 8px;
+    padding-inline: 0;
+  }
+
+  .cup-button {
+    padding-inline: 4px;
+  }
+
+  .cup-button span {
+    font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .start-card {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .panel {
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .upgrade-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .resource-item {
+    font-size: 0.78rem;
+  }
+
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tab-button {
+    padding-inline: 8px;
+  }
+
+  .cup-button strong {
+    font-size: 0.75rem;
+  }
+}
+
+.points-chip {
+  padding: 8px 13px;
+  background: #fff0b8;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.title-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  color: var(--purple-dark);
+  background: #ffffff;
+  border: 2px solid var(--purple);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.chapter-list {
+  display: grid;
+  gap: 16px;
+}
+
+.chapter-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+}
+
+.chapter-card.completed {
+  background: #f0f8e9;
+}
+
+.chapter-card.locked {
+  color: #6c6178;
+  background: #f0edf2;
+}
+
+.chapter-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: #f0e5ff;
+  border-bottom: 3px solid var(--ink);
+}
+
+.chapter-card.completed .chapter-header {
+  background: #dff4d8;
+}
+
+.chapter-card.locked .chapter-header {
+  background: #e4dde8;
+  border-bottom-color: #8d8397;
+}
+
+.chapter-header h3,
+.chapter-header p {
+  margin-bottom: 4px;
+}
+
+.chapter-number {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  color: #ffffff;
+  background: var(--purple);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.chapter-card .quest-list {
+  padding: 14px;
+}
+
+.chapter-reward {
+  margin: 0 14px 14px;
+  padding: 10px 12px;
+  background: #fff0b8;
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.chapter-lock {
+  margin: 0;
+  padding: 20px;
+  font-weight: 800;
+}
+
+.reward-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.reward-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 16px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+}
+
+.reward-card.owned {
+  background: #e5f5df;
+}
+
+.reward-card p {
+  flex: 1;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.reward-icon {
+  margin-bottom: 8px;
+  font-size: 2.6rem;
+}
+
+.reward-cost {
+  margin: 12px 0;
+  padding: 7px 9px;
+  background: #fff0b8;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 900;
+}
+
+.profile-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 18px;
+  padding: 14px;
+  background: #f0e5ff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  font-size: 0.88rem;
+}
+
+.profile-summary strong {
+  width: 100%;
+}
+
+.theme-sunset .welcome-panel,
+.theme-sunset .house-actions {
+  background: #ffe1c2;
+}
+
+.theme-sunset .house-badge,
+.theme-sunset .points-chip,
+.theme-sunset .chapter-reward,
+.theme-sunset .reward-cost {
+  background: #ffd8b5;
+}
+
+.theme-sunset .panel {
+  border-color: #6b3547;
+}
+
+@media (max-width: 1000px) {
+  .reward-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .chapter-header {
+    grid-template-columns: auto 1fr;
+  }
+
+  .chapter-header .house-badge {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .chapter-card .quest-list {
+    padding: 8px;
+  }
+
+  .reward-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .reward-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .points-chip {
+    order: 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+(() => {
+'use strict';
+const SAVE_VERSION = 2;
+const BASE_ACTIONS = 6;
+
+const RESOURCES = {
+  wood: { name: 'Holz', icon: '🪵' },
+  ore: { name: 'Erz', icon: '⛏️' },
+  grain: { name: 'Getreide', icon: '🌾' },
+  clay: { name: 'Lehm', icon: '🧱' },
+  coins: { name: 'Münzen', icon: '🪙' }
+};
+
+const PROFESSIONS = [
+  {
+    id: 'waldlaeufer',
+    name: 'Waldläufer',
+    icon: '🏹',
+    description: 'Findet bei der Holzgewinnung 2 zusätzliche Holz.',
+    bonuses: { wood: 2 }
+  },
+  {
+    id: 'baecker',
+    name: 'Bäcker',
+    icon: '🥖',
+    description: 'Erntet 2 zusätzliches Getreide auf dem Sonnenfeld.',
+    bonuses: { grain: 2 }
+  },
+  {
+    id: 'handwerker',
+    name: 'Handwerker',
+    icon: '🔨',
+    description: 'Gewinnt je 1 zusätzliches Erz und Lehm.',
+    bonuses: { ore: 1, clay: 1 }
+  }
+];
+
+const PROFESSION_MAP = Object.fromEntries(
+  PROFESSIONS.map((profession) => [profession.id, profession])
+);
+
+const GATHER_SPOTS = {
+  wood: {
+    name: 'Flüsterwald',
+    icon: '🌲',
+    description: 'Zwischen den knorrigen Bäumen wachsen besonders feste Äste.',
+    verb: 'Holz sammeln'
+  },
+  ore: {
+    name: 'Klingende Höhle',
+    icon: '⛏️',
+    description: 'In den bunten Felswänden verstecken sich glänzende Erzadern.',
+    verb: 'Erz abbauen'
+  },
+  grain: {
+    name: 'Sonnenfeld',
+    icon: '🌾',
+    description: 'Die goldgelben Halme rascheln leise im Dorfwind.',
+    verb: 'Getreide ernten'
+  },
+  clay: {
+    name: 'Lehmkuhle',
+    icon: '🧱',
+    description: 'Der weiche, rote Lehm eignet sich perfekt für neue Hausideen.',
+    verb: 'Lehm graben'
+  }
+};
+
+const UPGRADES = [
+  {
+    id: 'werkbank',
+    name: 'Werkbank',
+    icon: '🛠️',
+    description: 'Bessere Werkzeuge bringen bei jeder Sammelaktion +1 Rohstoff.',
+    cost: { wood: 8, ore: 4, coins: 6 },
+    effects: { gatherBonus: 1 }
+  },
+  {
+    id: 'garten',
+    name: 'Dachgarten',
+    icon: '🌻',
+    description: 'Ein grünes Paradies über dem Haus: +1 Aktion pro Tag.',
+    cost: { wood: 6, clay: 5, coins: 5 },
+    effects: { maxActions: 1 }
+  },
+  {
+    id: 'vorrat',
+    name: 'Vorratsschrank',
+    icon: '🫙',
+    description: 'Greifbare Vorräte machen jede Mahlzeit um 15 Sättigung wertvoller.',
+    cost: { wood: 5, ore: 2, coins: 4 },
+    effects: { cookBonus: 15 }
+  },
+  {
+    id: 'lesecke',
+    name: 'Leseecke',
+    icon: '🛋️',
+    description: 'Ein weiches Plätzchen für Geschichten: +12 Spaß sofort und +2 pro Tag.',
+    cost: { wood: 4, clay: 3, coins: 4 },
+    effects: { purchaseFun: 12, dailyFun: 2 }
+  }
+];
+
+const UPGRADE_MAP = Object.fromEntries(
+  UPGRADES.map((upgrade) => [upgrade.id, upgrade])
+);
+
+const MARKET_PRICES = {
+  wood: { buy: 4, sell: 2 },
+  ore: { buy: 6, sell: 3 },
+  grain: { buy: 3, sell: 2 },
+  clay: { buy: 5, sell: 2 }
+};
+
+const QUESTS = [
+  {
+    id: 'erstes-holz',
+    title: 'Der Wald ruft',
+    description: 'Sammle insgesamt 5 Holz für die ersten Reparaturen im Dorf.',
+    requirement: { stat: 'woodGathered', value: 5 },
+    rewards: { coins: 8, points: 3, needs: { fun: 5 } },
+    rewardText: '8 Münzen, 3 Dorfpunkte und 5 Spaß'
+  },
+  {
+    id: 'erstes-essen',
+    title: 'Etwas Warmes',
+    description: 'Koche deine erste Mahlzeit zu Hause.',
+    requirement: { stat: 'mealsCooked', value: 1 },
+    rewards: { coins: 6, points: 3, resources: { wood: 2 } },
+    rewardText: '6 Münzen, 2 Holz und 3 Dorfpunkte'
+  },
+  {
+    id: 'erstes-upgrade',
+    title: 'Ein echtes Zuhause',
+    description: 'Baue eine beliebige Erweiterung für dein Haus.',
+    requirement: { stat: 'upgradesBought', value: 1 },
+    rewards: { coins: 10, points: 4, needs: { energy: 10 } },
+    rewardText: '10 Münzen, 4 Dorfpunkte und 10 Energie'
+  },
+  {
+    id: 'heimwerker',
+    title: 'Heimwerker mit Herz',
+    description: 'Baue insgesamt 3 Hauserweiterungen.',
+    requirement: { stat: 'upgradesBought', value: 3 },
+    rewards: { coins: 12, points: 5 },
+    rewardText: '12 Münzen und 5 Dorfpunkte'
+  },
+  {
+    id: 'handelstalent',
+    title: 'Handelstalent',
+    description: 'Schließe 3 Geschäfte auf dem Marktplatz ab.',
+    requirement: { stat: 'trades', value: 3 },
+    rewards: { coins: 5, points: 3, resources: { grain: 3 } },
+    rewardText: '5 Münzen, 3 Getreide und 3 Dorfpunkte'
+  },
+  {
+    id: 'handelprofi',
+    title: 'Der Marktplatz kennt dich',
+    description: 'Schließe insgesamt 8 Geschäfte ab.',
+    requirement: { stat: 'trades', value: 8 },
+    rewards: { coins: 10, points: 6 },
+    rewardText: '10 Münzen und 6 Dorfpunkte'
+  },
+  {
+    id: 'glueckskobold',
+    title: 'Der Glückskobold',
+    description: 'Gewinne einmal das Becherspiel in der Taverne.',
+    requirement: { stat: 'shellGamesWon', value: 1 },
+    rewards: { coins: 8, points: 4, needs: { fun: 10 } },
+    rewardText: '8 Münzen, 4 Dorfpunkte und 10 Spaß'
+  },
+  {
+    id: 'koboldlegende',
+    title: 'Koboldlegende',
+    description: 'Gewinne insgesamt 4 Becherspiele.',
+    requirement: { stat: 'shellGamesWon', value: 4 },
+    rewards: { coins: 12, points: 8 },
+    rewardText: '12 Münzen und 8 Dorfpunkte'
+  },
+  {
+    id: 'rohstoffmeister',
+    title: 'Meister des Flüsterwalds',
+    description: 'Sammle insgesamt 25 Holz.',
+    requirement: { stat: 'woodGathered', value: 25 },
+    rewards: { points: 6, resources: { ore: 5 } },
+    rewardText: '5 Erz und 6 Dorfpunkte'
+  },
+  {
+    id: 'dorflegende',
+    title: 'Die Dorflegende',
+    description: 'Hole insgesamt 9 Questbelohnungen ab und vollende damit dein Dorfabenteuer.',
+    requirement: { stat: 'claimedQuests', value: 9 },
+    rewards: { coins: 25, points: 12 },
+    rewardText: '25 Münzen und 12 Dorfpunkte'
+  }
+];
+
+const QUEST_MAP = Object.fromEntries(QUESTS.map((quest) => [quest.id, quest]));
+
+const CHAPTERS = [
+  {
+    id: 'ankunft',
+    number: 1,
+    title: 'Ankunft in Dorfpfad',
+    description: 'Die ersten Schritte in deinem neuen Zuhause.',
+    questIds: ['erstes-holz', 'erstes-essen'],
+    reward: { points: 5, coins: 5 },
+    rewardText: '5 Dorfpunkte und 5 Münzen'
+  },
+  {
+    id: 'zuhause',
+    number: 2,
+    title: 'Ein Zuhause entsteht',
+    description: 'Aus vier Wänden wird ein richtiges Zuhause.',
+    questIds: ['erstes-upgrade', 'heimwerker'],
+    reward: { points: 6, coins: 6 },
+    rewardText: '6 Dorfpunkte und 6 Münzen'
+  },
+  {
+    id: 'markttag',
+    number: 3,
+    title: 'Großer Markttag',
+    description: 'Der Dorfmarkt wird zu deinem zweiten Zuhause.',
+    questIds: ['handelstalent', 'handelprofi'],
+    reward: { points: 6, coins: 8 },
+    rewardText: '6 Dorfpunkte und 8 Münzen'
+  },
+  {
+    id: 'koboldnaechte',
+    number: 4,
+    title: 'Die Koboldnächte',
+    description: 'In der Taverne wird aus Glück eine echte Legende.',
+    questIds: ['glueckskobold', 'koboldlegende'],
+    reward: { points: 8, coins: 10 },
+    rewardText: '8 Dorfpunkte und 10 Münzen'
+  },
+  {
+    id: 'dorflegende',
+    number: 5,
+    title: 'Die Dorflegende',
+    description: 'Deine Taten werden noch lange im Dorf erzählt.',
+    questIds: ['rohstoffmeister', 'dorflegende'],
+    reward: { points: 10, coins: 15 },
+    rewardText: '10 Dorfpunkte und 15 Münzen'
+  }
+];
+
+const CHAPTER_MAP = Object.fromEntries(CHAPTERS.map((chapter) => [chapter.id, chapter]));
+
+const REWARDS = [
+  {
+    id: 'titel-dorffreund',
+    name: 'Titel: Dorffreund',
+    icon: '🏅',
+    description: 'Ein freundlicher Titel, der direkt unter deinem Namen erscheint.',
+    cost: 5,
+    effect: { title: 'Dorffreund' }
+  },
+  {
+    id: 'farbe-sonnenuntergang',
+    name: 'Farbmotiv: Sonnenuntergang',
+    icon: '🎨',
+    description: 'Warmes Orange und zartes Rosa für dein Dorf und dein Zuhause.',
+    cost: 8,
+    effect: { color: 'sunset' }
+  },
+  {
+    id: 'deko-glueckslaterne',
+    name: 'Deko: Glückslaterne',
+    icon: '🏮',
+    description: 'Eine leuchtende Laterne als dauerhafte Dekoration deines Hauses.',
+    cost: 10,
+    effect: { decoration: 'lantern' }
+  },
+  {
+    id: 'kraeutertee',
+    name: 'Kräutertee',
+    icon: '🍵',
+    description: 'Sofort 25 Energie. Diese Prämie kann beliebig oft eingelöst werden.',
+    cost: 4,
+    repeatable: true,
+    effect: { energy: 25 }
+  },
+  {
+    id: 'bonus-aktion',
+    name: 'Zeitgeschenk',
+    icon: '✨',
+    description: 'Dauerhaft 1 zusätzliche Aktion pro Tag und sofort 1 Bonusaktion.',
+    cost: 18,
+    effect: { bonusActions: 1 }
+  }
+];
+
+const REWARD_MAP = Object.fromEntries(REWARDS.map((reward) => [reward.id, reward]));
+
+class GameError extends Error {}
+
+const STAT_KEYS = [
+  'woodGathered',
+  'oreGathered',
+  'grainGathered',
+  'clayGathered',
+  'mealsCooked',
+  'upgradesBought',
+  'trades',
+  'shellGamesPlayed',
+  'shellGamesWon'
+];
+
+function fail(message) {
+  throw new GameError(message);
+}
+
+function clamp(value, minimum = 0, maximum = 100) {
+  return Math.min(maximum, Math.max(minimum, value));
+}
+
+function changeNeed(state, key, amount) {
+  state.needs[key] = clamp(state.needs[key] + amount);
+}
+
+function addLog(state, message) {
+  state.log.push({ day: state.day, message });
+  if (state.log.length > 40) {
+    state.log.splice(0, state.log.length - 40);
+  }
+}
+
+function complete(state, message) {
+  addLog(state, message);
+  return { state, message };
+}
+
+function requireActions(state, amount = 1) {
+  if (state.actions < amount) {
+    fail('Dafür reichen die Aktionen heute nicht mehr. Beende den Tag oder ruhe dich aus.');
+  }
+}
+
+function getUpgradeEffect(state, effect) {
+  return state.house.upgrades.reduce((total, upgradeId) => {
+    return total + (UPGRADE_MAP[upgradeId]?.effects[effect] ?? 0);
+  }, 0);
+}
+
+function assertCost(state, cost) {
+  for (const [resource, amount] of Object.entries(cost)) {
+    if (state.resources[resource] < amount) {
+      fail(`Es fehlt an ${RESOURCES[resource].name}.`);
+    }
+  }
+}
+
+function addPoints(state, amount) {
+  state.points.balance += amount;
+  state.points.earned += amount;
+}
+
+function pointLabel(amount) {
+  return amount === 1 ? 'Dorfpunkt' : 'Dorfpunkte';
+}
+
+function getTotalGathered(state) {
+  return ['woodGathered', 'oreGathered', 'grainGathered', 'clayGathered']
+    .reduce((total, key) => total + state.stats[key], 0);
+}
+
+function hasValidBaseState(state) {
+  if (!state || !state.player || !state.resources || !state.needs) {
+    return false;
+  }
+  if (typeof state.player.name !== 'string' || !PROFESSION_MAP[state.player.profession]) {
+    return false;
+  }
+  if (!Number.isFinite(state.day) || !Number.isFinite(state.actions) || state.day < 1 || state.actions < 0) {
+    return false;
+  }
+  if (!Object.keys(RESOURCES).every((key) => Number.isFinite(state.resources[key]) && state.resources[key] >= 0)) {
+    return false;
+  }
+  if (!['hunger', 'energy', 'fun'].every((key) => Number.isFinite(state.needs[key]) && state.needs[key] >= 0 && state.needs[key] <= 100)) {
+    return false;
+  }
+  if (!state.house || !Array.isArray(state.house.upgrades) || !state.house.upgrades.every((id) => UPGRADE_MAP[id])) {
+    return false;
+  }
+  if (!state.stats || !STAT_KEYS.every((key) => Number.isFinite(state.stats[key]) && state.stats[key] >= 0)) {
+    return false;
+  }
+  if (!Array.isArray(state.claimedQuests) || !state.claimedQuests.every((id) => QUEST_MAP[id])) {
+    return false;
+  }
+  return Array.isArray(state.log) && state.log.every((entry) => {
+    return entry && Number.isFinite(entry.day) && typeof entry.message === 'string';
+  });
+}
+
+function createInitialState(name, professionId) {
+  const cleanName = String(name ?? '').trim();
+  if (cleanName.length < 2 || cleanName.length > 20) {
+    fail('Der Name muss zwischen 2 und 20 Zeichen lang sein.');
+  }
+  if (!PROFESSION_MAP[professionId]) {
+    fail('Bitte wähle einen gültigen Beruf aus.');
+  }
+
+  return {
+    version: SAVE_VERSION,
+    player: { name: cleanName, profession: professionId },
+    day: 1,
+    actions: BASE_ACTIONS,
+    resources: { wood: 2, ore: 0, grain: 4, clay: 0, coins: 10 },
+    needs: { hunger: 75, energy: 80, fun: 60 },
+    house: { upgrades: [] },
+    stats: Object.fromEntries(STAT_KEYS.map((key) => [key, 0])),
+    claimedQuests: [],
+    claimedChapters: [],
+    points: { balance: 0, earned: 0 },
+    rewards: {
+      owned: [],
+      redeemed: 0,
+      title: 'Neuling',
+      color: 'default',
+      decorations: [],
+      bonusActions: 0
+    },
+    log: [{ day: 1, message: `${cleanName} beginnt ein neues Abenteuer in Dorfpfad.` }]
+  };
+}
+
+function isValidState(state) {
+  if (!hasValidBaseState(state) || state.version !== SAVE_VERSION) {
+    return false;
+  }
+  if (!state.points || !Number.isFinite(state.points.balance) || !Number.isFinite(state.points.earned) || state.points.balance < 0 || state.points.earned < 0) {
+    return false;
+  }
+  if (!Array.isArray(state.claimedChapters) || !state.claimedChapters.every((id) => CHAPTER_MAP[id])) {
+    return false;
+  }
+  const rewards = state.rewards;
+  if (!rewards || !Array.isArray(rewards.owned) || !rewards.owned.every((id) => REWARD_MAP[id])) {
+    return false;
+  }
+  if (!Number.isFinite(rewards.redeemed) || rewards.redeemed < 0 || typeof rewards.title !== 'string') {
+    return false;
+  }
+  if (!['default', 'sunset'].includes(rewards.color) || !Number.isFinite(rewards.bonusActions) || rewards.bonusActions < 0) {
+    return false;
+  }
+  return Array.isArray(rewards.decorations) && rewards.decorations.every((decoration) => typeof decoration === 'string');
+}
+
+function migrateState(state) {
+  if (isValidState(state)) {
+    return state;
+  }
+  if (!state || state.version !== 1 || !hasValidBaseState(state)) {
+    return null;
+  }
+
+  const next = structuredClone(state);
+  next.version = SAVE_VERSION;
+  next.points = { balance: 0, earned: 0 };
+  next.claimedChapters = CHAPTERS.filter((chapter) => {
+    return chapter.questIds.every((questId) => next.claimedQuests.includes(questId));
+  }).map((chapter) => chapter.id);
+  next.rewards = {
+    owned: [],
+    redeemed: 0,
+    title: 'Neuling',
+    color: 'default',
+    decorations: [],
+    bonusActions: 0
+  };
+  return isValidState(next) ? next : null;
+}
+
+function getMaxActions(state) {
+  return BASE_ACTIONS + getUpgradeEffect(state, 'maxActions') + (state.rewards?.bonusActions ?? 0);
+}
+
+function getGatherYield(state, resource) {
+  if (!GATHER_SPOTS[resource]) {
+    fail('Dieser Sammelort existiert nicht.');
+  }
+  const professionBonus = PROFESSION_MAP[state.player.profession].bonuses[resource] ?? 0;
+  const tiredPenalty = state.needs.hunger < 25 || state.needs.energy < 25 ? 1 : 0;
+  return Math.max(1, 3 + professionBonus + getUpgradeEffect(state, 'gatherBonus') - tiredPenalty);
+}
+
+function getRequirementProgress(state, requirement) {
+  if (requirement.stat === 'claimedQuests') {
+    return state.claimedQuests.length;
+  }
+  return state.stats[requirement.stat] ?? 0;
+}
+
+function isChapterUnlocked(state, chapterId) {
+  const index = CHAPTERS.findIndex((chapter) => chapter.id === chapterId);
+  if (index < 0) {
+    return false;
+  }
+  return index === 0 || state.claimedChapters.includes(CHAPTERS[index - 1].id);
+}
+
+function getQuestView(state, quest) {
+  const chapter = CHAPTERS.find((entry) => entry.questIds.includes(quest.id));
+  const progress = getRequirementProgress(state, quest.requirement);
+  return {
+    ...quest,
+    progress,
+    complete: progress >= quest.requirement.value,
+    claimed: state.claimedQuests.includes(quest.id),
+    unlocked: chapter ? isChapterUnlocked(state, chapter.id) : true,
+    chapterId: chapter?.id
+  };
+}
+
+function getQuests(state) {
+  return QUESTS.map((quest) => getQuestView(state, quest));
+}
+
+function getChapters(state) {
+  const quests = getQuests(state);
+  return CHAPTERS.map((chapter, index) => ({
+    ...chapter,
+    unlocked: isChapterUnlocked(state, chapter.id),
+    completed: state.claimedChapters.includes(chapter.id),
+    lockedText: index > 0 ? `Schließe zuerst „${CHAPTERS[index - 1].title}“ ab.` : '',
+    quests: chapter.questIds.map((questId) => quests.find((quest) => quest.id === questId))
+  }));
+}
+
+function gather(state, resource) {
+  if (!GATHER_SPOTS[resource]) {
+    fail('Dieser Sammelort existiert nicht.');
+  }
+  requireActions(state);
+  if (state.needs.energy < 6) {
+    fail('Du bist zu müde. Ruhe dich zu Hause aus oder beende den Tag.');
+  }
+
+  const previousTotal = getTotalGathered(state);
+  const amount = getGatherYield(state, resource);
+  const next = structuredClone(state);
+  next.actions -= 1;
+  changeNeed(next, 'energy', -6);
+  changeNeed(next, 'hunger', -4);
+  next.resources[resource] += amount;
+  next.stats[`${resource}Gathered`] += amount;
+
+  const milestonePoints = Math.floor(getTotalGathered(next) / 10) - Math.floor(previousTotal / 10);
+  let message = `${GATHER_SPOTS[resource].verb}: +${amount} ${RESOURCES[resource].name}.`;
+  if (milestonePoints > 0) {
+    addPoints(next, milestonePoints);
+    message += ` Sammelmeilenstein: +${milestonePoints} ${pointLabel(milestonePoints)}.`;
+  }
+  return complete(next, message);
+}
+
+function cookMeal(state) {
+  requireActions(state);
+  if (state.resources.grain < 2) {
+    fail('Zum Kochen brauchst du 2 Getreide.');
+  }
+
+  const next = structuredClone(state);
+  const nutrition = 25 + getUpgradeEffect(next, 'cookBonus');
+  next.actions -= 1;
+  next.resources.grain -= 2;
+  next.stats.mealsCooked += 1;
+  changeNeed(next, 'hunger', nutrition);
+  changeNeed(next, 'fun', 2);
+  return complete(next, `Frisch gekocht: +${nutrition} Sättigung und +2 Spaß.`);
+}
+
+function rest(state) {
+  requireActions(state);
+  const next = structuredClone(state);
+  next.actions -= 1;
+  changeNeed(next, 'energy', 30);
+  changeNeed(next, 'hunger', -3);
+  changeNeed(next, 'fun', 2);
+  return complete(next, 'Eine kleine Pause: +30 Energie und +2 Spaß.');
+}
+
+function buyUpgrade(state, upgradeId) {
+  const upgrade = UPGRADE_MAP[upgradeId];
+  if (!upgrade) {
+    fail('Diese Hauserweiterung existiert nicht.');
+  }
+  if (state.house.upgrades.includes(upgradeId)) {
+    fail('Diese Erweiterung hast du bereits gebaut.');
+  }
+  requireActions(state);
+  assertCost(state, upgrade.cost);
+
+  const next = structuredClone(state);
+  next.actions -= 1;
+  for (const [resource, amount] of Object.entries(upgrade.cost)) {
+    next.resources[resource] -= amount;
+  }
+  next.house.upgrades.push(upgradeId);
+  next.stats.upgradesBought += 1;
+  changeNeed(next, 'fun', upgrade.effects.purchaseFun ?? 0);
+  next.actions += upgrade.effects.maxActions ?? 0;
+  return complete(next, `${upgrade.name} wurde gebaut. Dein Zuhause ist jetzt Stufe ${next.house.upgrades.length + 1}.`);
+}
+
+function trade(state, resource, direction, quantity = 1) {
+  const prices = MARKET_PRICES[resource];
+  if (!prices || !['buy', 'sell'].includes(direction)) {
+    fail('Dieser Handel ist nicht verfügbar.');
+  }
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    fail('Die Handelsmenge muss zwischen 1 und 10 liegen.');
+  }
+
+  const total = prices[direction] * quantity;
+  if (direction === 'buy' && state.resources.coins < total) {
+    fail('Dafür reichen deine Münzen nicht.');
+  }
+  if (direction === 'sell' && state.resources[resource] < quantity) {
+    fail(`Du hast nicht genug ${RESOURCES[resource].name} zu verkaufen.`);
+  }
+
+  const next = structuredClone(state);
+  if (direction === 'buy') {
+    next.resources.coins -= total;
+    next.resources[resource] += quantity;
+  } else {
+    next.resources[resource] -= quantity;
+    next.resources.coins += total;
+  }
+  next.stats.trades += 1;
+  const text = direction === 'buy' ? 'gekauft' : 'verkauft';
+  return complete(next, `${quantity} ${RESOURCES[resource].name} für ${total} Münzen ${text}.`);
+}
+
+function playShellGame(state, choice, random = Math.random) {
+  if (!Number.isInteger(choice) || choice < 0 || choice > 2) {
+    fail('Bitte wähle einen der drei Becher.');
+  }
+  requireActions(state);
+  if (state.resources.coins < 1) {
+    fail('Für das Becherspiel brauchst du 1 Münze.');
+  }
+
+  const winningCup = Math.min(2, Math.floor(random() * 3));
+  const won = choice === winningCup;
+  const next = structuredClone(state);
+  next.actions -= 1;
+  next.resources.coins -= 1;
+  next.stats.shellGamesPlayed += 1;
+  changeNeed(next, 'energy', -2);
+
+  if (won) {
+    next.resources.coins += 3;
+    next.stats.shellGamesWon += 1;
+    addPoints(next, 1);
+    changeNeed(next, 'fun', 12);
+    return complete(next, `Becher ${choice + 1} war richtig! Du gewinnst 3 Münzen, 12 Spaß und 1 Dorfpunkt.`);
+  }
+
+  changeNeed(next, 'fun', 4);
+  return complete(next, `Der Glückskobold saß unter Becher ${winningCup + 1}. Trostpreis: +4 Spaß.`);
+}
+
+function endDay(state) {
+  const next = structuredClone(state);
+  next.day += 1;
+  next.actions = getMaxActions(next);
+  changeNeed(next, 'energy', 35);
+  changeNeed(next, 'hunger', -12);
+  changeNeed(next, 'fun', -4 + getUpgradeEffect(next, 'dailyFun'));
+  return complete(next, `Tag ${next.day} beginnt. Deine Aktionen wurden aufgefüllt.`);
+}
+
+function claimQuest(state, questId) {
+  const quest = QUEST_MAP[questId];
+  if (!quest) {
+    fail('Diese Quest existiert nicht.');
+  }
+  if (state.claimedQuests.includes(questId)) {
+    fail('Diese Belohnung wurde bereits abgeholt.');
+  }
+  const chapter = CHAPTERS.find((entry) => entry.questIds.includes(questId));
+  if (chapter && !isChapterUnlocked(state, chapter.id)) {
+    fail('Schließe zuerst das vorherige Kapitel ab.');
+  }
+  if (getRequirementProgress(state, quest.requirement) < quest.requirement.value) {
+    fail('Die Quest ist noch nicht abgeschlossen.');
+  }
+
+  const next = structuredClone(state);
+  for (const [resource, amount] of Object.entries(quest.rewards.resources ?? {})) {
+    next.resources[resource] += amount;
+  }
+  for (const [need, amount] of Object.entries(quest.rewards.needs ?? {})) {
+    changeNeed(next, need, amount);
+  }
+  next.resources.coins += quest.rewards.coins ?? 0;
+  addPoints(next, quest.rewards.points ?? 0);
+  next.claimedQuests.push(questId);
+  let message = `Quest „${quest.title}“ abgeschlossen: ${quest.rewardText}.`;
+
+  if (chapter && !next.claimedChapters.includes(chapter.id) && chapter.questIds.every((id) => next.claimedQuests.includes(id))) {
+    next.claimedChapters.push(chapter.id);
+    next.resources.coins += chapter.reward.coins ?? 0;
+    addPoints(next, chapter.reward.points ?? 0);
+    message += ` Kapitel „${chapter.title}“ abgeschlossen: ${chapter.rewardText}.`;
+  }
+  return complete(next, message);
+}
+
+function redeemReward(state, rewardId) {
+  const reward = REWARD_MAP[rewardId];
+  if (!reward) {
+    fail('Diese Prämie existiert nicht.');
+  }
+  if (!reward.repeatable && state.rewards.owned.includes(rewardId)) {
+    fail('Diese Prämie wurde bereits eingelöst.');
+  }
+  if (state.points.balance < reward.cost) {
+    fail(`Dafür brauchst du ${reward.cost} Dorfpunkte.`);
+  }
+
+  const next = structuredClone(state);
+  next.points.balance -= reward.cost;
+  next.rewards.owned.push(rewardId);
+  next.rewards.redeemed += 1;
+
+  if (reward.effect.title) {
+    next.rewards.title = reward.effect.title;
+  }
+  if (reward.effect.color) {
+    next.rewards.color = reward.effect.color;
+  }
+  if (reward.effect.decoration && !next.rewards.decorations.includes(reward.effect.decoration)) {
+    next.rewards.decorations.push(reward.effect.decoration);
+  }
+  if (reward.effect.energy) {
+    changeNeed(next, 'energy', reward.effect.energy);
+  }
+  if (reward.effect.bonusActions) {
+    next.rewards.bonusActions += reward.effect.bonusActions;
+    next.actions += reward.effect.bonusActions;
+  }
+  return complete(next, `${reward.name} eingelöst. Verbleibend: ${next.points.balance} ${pointLabel(next.points.balance)}.`);
+}
+
+const SAVE_KEY = 'dorfpfad-save-v2';
+const LEGACY_SAVE_KEY = 'dorfpfad-save-v1';
+const TABS = [
+  { id: 'village', label: 'Dorf', icon: '🏘️' },
+  { id: 'house', label: 'Zuhause', icon: '🏠' },
+  { id: 'market', label: 'Markt', icon: '⚖️' },
+  { id: 'tavern', label: 'Taverne', icon: '🍺' },
+  { id: 'quests', label: 'Kapitel', icon: '📜' },
+  { id: 'rewards', label: 'Prämien', icon: '🎁' }
+];
+const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+
+const app = document.querySelector('#app');
+let state = loadGame();
+let activeTab = 'village';
+let selectedSpot = 'wood';
+let notice = null;
+let noticeTimer;
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
+}
+
+function disabled(condition) {
+  return condition ? 'disabled' : '';
+}
+
+function loadGame() {
+  try {
+    const saved = localStorage.getItem(SAVE_KEY) ?? localStorage.getItem(LEGACY_SAVE_KEY);
+    if (!saved) return null;
+    const migrated = migrateState(JSON.parse(saved));
+    if (migrated) {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(migrated));
+      localStorage.removeItem(LEGACY_SAVE_KEY);
+      return migrated;
+    }
+    localStorage.removeItem(SAVE_KEY);
+    localStorage.removeItem(LEGACY_SAVE_KEY);
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function saveGame() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function showNotice(text, type = 'success') {
+  notice = { text, type };
+  render();
+  window.clearTimeout(noticeTimer);
+  noticeTimer = window.setTimeout(() => {
+    notice = null;
+    render();
+  }, 4500);
+}
+
+function applyResult(result) {
+  state = result.state;
+  const saved = saveGame();
+  showNotice(
+    saved ? result.message : `${result.message} Der lokale Spielstand konnte nicht gespeichert werden.`,
+    saved ? 'success' : 'error'
+  );
+}
+
+function errorMessage(error) {
+  return error instanceof GameError ? error.message : 'Das hat leider nicht funktioniert. Bitte versuche es erneut.';
+}
+
+function renderNotice() {
+  if (!notice) return '';
+  return `<div class="notice ${escapeHtml(notice.type)}" role="status">${escapeHtml(notice.text)}</div>`;
+}
+
+function renderStart() {
+  return `
+    <main class="start-screen" id="main-content">
+      <section class="start-card">
+        <div class="start-logo" aria-hidden="true">🏡</div>
+        <p class="eyebrow">Ein eigenständiges Dorfabenteuer</p>
+        <h1>Dorfpfad</h1>
+        <p class="start-intro">Eine kleine Erbschaft, ein verschlafenes Dorf und fünf Kapitel voller Möglichkeiten: Baue dir ein Zuhause, sammle Dorfpunkte und schreibe deine eigene Dorflegende.</p>
+        ${renderNotice()}
+        <form id="start-form" class="start-form">
+          <label class="field-label" for="player-name">Wie soll dich das Dorf nennen?</label>
+          <input id="player-name" name="name" value="Robin" minlength="2" maxlength="20" autocomplete="nickname" required>
+          <fieldset>
+            <legend>Wähle deine Berufung</legend>
+            <div class="profession-grid">
+              ${PROFESSIONS.map((profession, index) => `
+                <label class="profession-card">
+                  <input type="radio" name="profession" value="${profession.id}" ${index === 0 ? 'checked' : ''}>
+                  <span class="profession-icon" aria-hidden="true">${profession.icon}</span>
+                  <strong>${profession.name}</strong>
+                  <span>${profession.description}</span>
+                </label>
+              `).join('')}
+            </div>
+          </fieldset>
+          <button class="button primary big" type="submit">Abenteuer starten</button>
+        </form>
+        <p class="save-hint">Dein Spielstand wird nur lokal in diesem Browser gespeichert.</p>
+      </section>
+    </main>
+  `;
+}
+
+function renderResources() {
+  return `
+    <section class="resource-bar" aria-label="Vorräte">
+      ${Object.entries(RESOURCES).map(([key, resource]) => `
+        <div class="resource-item">
+          <span aria-hidden="true">${resource.icon}</span>
+          <span><strong>${state.resources[key]}</strong> ${resource.name}</span>
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
+function renderNeeds() {
+  const needs = [
+    { key: 'hunger', label: 'Sättigung', icon: '🍖' },
+    { key: 'energy', label: 'Energie', icon: '⚡' },
+    { key: 'fun', label: 'Spaß', icon: '🎈' }
+  ];
+  return `
+    <section class="needs-bar" aria-label="Bedürfnisse">
+      ${needs.map((need) => `
+        <div class="need-item">
+          <div class="need-label"><span>${need.icon} ${need.label}</span><strong>${state.needs[need.key]}/100</strong></div>
+          <div class="need-track" role="progressbar" aria-label="${need.label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${state.needs[need.key]}">
+            <span class="need-fill ${need.key}" style="width: ${state.needs[need.key]}%"></span>
+          </div>
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
+function renderTabs() {
+  const readyQuests = getQuests(state).filter((quest) => quest.unlocked && quest.complete && !quest.claimed).length;
+  return `
+    <nav class="tab-bar" aria-label="Spielbereiche">
+      ${TABS.map((tab) => `
+        <button class="tab-button ${activeTab === tab.id ? 'active' : ''}" data-action="tab" data-tab="${tab.id}" aria-current="${activeTab === tab.id ? 'page' : 'false'}">
+          <span aria-hidden="true">${tab.icon}</span> ${tab.label}
+          ${tab.id === 'quests' && readyQuests > 0 ? `<span class="badge">${readyQuests}</span>` : ''}
+        </button>
+      `).join('')}
+    </nav>
+  `;
+}
+
+function villageIllustration() {
+  return `
+    <div class="village-scene">
+      <svg viewBox="0 0 800 250" role="img" aria-label="Ein buntes Comic-Dorf mit Haus, Bäumen und Sonnenfeld">
+        <rect width="800" height="250" fill="#bfe8ff"/>
+        <circle cx="680" cy="55" r="38" fill="#ffd45c" stroke="#27213c" stroke-width="5"/>
+        <g fill="#ffffff" stroke="#27213c" stroke-width="4">
+          <path d="M85 65c5-24 40-27 50-8 20-15 48 2 43 24H75c-8-5-5-14 10-16z"/>
+          <path d="M470 48c5-20 34-23 43-7 17-12 40 2 36 20h-88c-7-4-4-11 9-13z"/>
+        </g>
+        <path d="M0 175 Q130 120 260 175 T520 165 T800 170 V250 H0Z" fill="#8bd17c" stroke="#27213c" stroke-width="5"/>
+        <path d="M510 250 Q540 195 650 170 Q710 155 800 165 V250Z" fill="#f5cf58" stroke="#27213c" stroke-width="5"/>
+        <g stroke="#27213c" stroke-width="5" stroke-linejoin="round">
+          <path d="M185 180V100l75-58 75 58v80z" fill="#fff1c7"/>
+          <path d="M160 110l100-78 100 78z" fill="#e96b5b"/>
+          <rect x="232" y="130" width="50" height="50" rx="4" fill="#7a4dbb"/>
+          <rect x="198" y="112" width="25" height="25" fill="#8ed8f8"/>
+          <path d="M350 180v-65l55-42 55 42v65z" fill="#ffcfda"/>
+          <path d="M335 122l70-55 70 55z" fill="#7a4dbb"/>
+          <rect x="390" y="140" width="32" height="40" fill="#55b8d9"/>
+        </g>
+        <g stroke="#27213c" stroke-width="5">
+          <path d="M95 180v-65M705 180v-70"/>
+          <circle cx="95" cy="90" r="48" fill="#4fae67"/>
+          <circle cx="705" cy="85" r="52" fill="#4fae67"/>
+        </g>
+        <g fill="#e96b5b" stroke="#27213c" stroke-width="3">
+          <circle cx="75" cy="80" r="8"/><circle cx="115" cy="100" r="8"/><circle cx="690" cy="70" r="8"/><circle cx="725" cy="100" r="8"/>
+        </g>
+      </svg>
+      <span class="scene-character" aria-hidden="true">🧑‍🌾</span>
+    </div>
+  `;
+}
+
+function renderVillage() {
+  const spot = GATHER_SPOTS[selectedSpot];
+  const yieldAmount = getGatherYield(state, selectedSpot);
+  return `
+    <section class="panel welcome-panel">
+      <div>
+        <p class="eyebrow">Tag ${state.day} in Dorfpfad</p>
+        <h2>Willkommen, ${escapeHtml(state.player.name)}!</h2>
+        <span class="title-badge">🏅 ${escapeHtml(state.rewards.title)}</span>
+        <p>Als ${PROFESSION_MAP[state.player.profession].name} hast du heute ${state.actions} von ${getMaxActions(state)} Aktionen. Was möchtest du erleben?</p>
+      </div>
+      <button class="button secondary" data-action="end-day">🌙 Tag beenden</button>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">Kleine Welt, große Pläne</p><h2>Dein Dorf</h2></div></div>
+      ${villageIllustration()}
+      <div class="location-grid">
+        ${Object.entries(GATHER_SPOTS).map(([key, location]) => `
+          <button class="location-card ${selectedSpot === key ? 'selected' : ''}" data-action="select-spot" data-spot="${key}" aria-pressed="${selectedSpot === key}">
+            <span class="location-icon" aria-hidden="true">${location.icon}</span>
+            <strong>${location.name}</strong>
+            <span>${RESOURCES[key].name}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="action-card">
+        <div><span class="action-icon" aria-hidden="true">${spot.icon}</span></div>
+        <div class="action-copy"><h3>${spot.name}</h3><p>${spot.description}</p><strong>Nächste Ausbeute: ${yieldAmount} ${RESOURCES[selectedSpot].name}</strong></div>
+        <button class="button primary" data-action="gather" ${disabled(state.actions < 1 || state.needs.energy < 6)}>1 Aktion · ${spot.verb}</button>
+      </div>
+    </section>
+  `;
+}
+
+function formatCost(cost) {
+  return Object.entries(cost).map(([resource, amount]) => {
+    return `<span class="cost ${state.resources[resource] < amount ? 'missing' : ''}">${RESOURCES[resource].icon} ${amount}</span>`;
+  }).join('');
+}
+
+function renderHouse() {
+  return `
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">Deine eigenen vier Wände</p><h2>Zuhause auf Stufe ${state.house.upgrades.length + 1}</h2></div>
+        <span class="house-badge">🏠 ${state.house.upgrades.length}/4 Erweiterungen</span>
+      </div>
+      <div class="house-actions">
+        <div class="house-portrait" aria-hidden="true">${state.rewards.decorations.includes('lantern') ? '🏡🏮' : '🏡'}</div>
+        <div><h3>Erst gemütlich, dann groß.</h3><p>Koche mit 2 Getreide oder gönne dir eine Pause. Erweiterungen bringen dauerhafte Vorteile.</p></div>
+        <div class="button-row">
+          <button class="button primary" data-action="cook" ${disabled(state.actions < 1 || state.resources.grain < 2)}>🍲 Kochen · 1 Aktion</button>
+          <button class="button secondary" data-action="rest" ${disabled(state.actions < 1)}>😌 Ausruhen · 1 Aktion</button>
+        </div>
+      </div>
+      <div class="upgrade-grid">
+        ${UPGRADES.map((upgrade) => {
+          const owned = state.house.upgrades.includes(upgrade.id);
+          const affordable = Object.entries(upgrade.cost).every(([resource, amount]) => state.resources[resource] >= amount);
+          return `
+            <article class="upgrade-card ${owned ? 'owned' : ''}">
+              <span class="upgrade-icon" aria-hidden="true">${upgrade.icon}</span>
+              <h3>${upgrade.name}</h3>
+              <p>${upgrade.description}</p>
+              <div class="cost-row">${formatCost(upgrade.cost)}</div>
+              <button class="button ${owned ? 'secondary' : 'primary'}" data-action="buy-upgrade" data-id="${upgrade.id}" ${disabled(owned || !affordable || state.actions < 1)}>
+                ${owned ? '✓ Gebaut' : '1 Aktion · Bauen'}
+              </button>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function renderMarket() {
+  return `
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">Feilschen erlaubt</p><h2>Dorfmarkt</h2></div><span class="house-badge">🪙 ${state.resources.coins} Münzen</span></div>
+      <p class="panel-intro">Handel kostet keine Aktion. Kaufe fehlende Rohstoffe oder verkaufe Überschüsse für deine nächsten Bauprojekte.</p>
+      <div class="market-list">
+        ${Object.entries(MARKET_PRICES).map(([resource, prices]) => `
+          <article class="market-row">
+            <div class="market-name"><span aria-hidden="true">${RESOURCES[resource].icon}</span><div><strong>${RESOURCES[resource].name}</strong><small>Vorrat: ${state.resources[resource]}</small></div></div>
+            <div class="market-prices"><span>Kauf: 🪙 ${prices.buy}</span><span>Verkauf: 🪙 ${prices.sell}</span></div>
+            <div class="button-row">
+              <button class="button small primary" data-action="trade" data-resource="${resource}" data-direction="buy" ${disabled(state.resources.coins < prices.buy)}>Kaufen</button>
+              <button class="button small secondary" data-action="trade" data-resource="${resource}" data-direction="sell" ${disabled(state.resources[resource] < 1)}>Verkaufen</button>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function renderTavern() {
+  return `
+    <section class="panel tavern-panel">
+      <div class="section-heading"><div><p class="eyebrow">Ein Spielchen gefällig?</p><h2>Die quietschende Eule</h2></div><span class="house-badge">🍺 Dorf-Taverne</span></div>
+      <div class="tavern-layout">
+        <div class="tavern-copy">
+          <span class="tavern-icon" aria-hidden="true">🧙</span>
+          <h3>Der Glückskobold und die drei Becher</h3>
+          <p>Unter einem Becher versteckt sich ein frecher Glückskobold. Setze 1 Münze und 1 Aktion. Errätst du seinen Becher, erhältst du 3 Münzen, 12 Spaß und 1 Dorfpunkt. Auch ein Fehlversuch bringt 4 Spaß.</p>
+          <p><strong>Gespielt:</strong> ${state.stats.shellGamesPlayed} · <strong>Gewonnen:</strong> ${state.stats.shellGamesWon}</p>
+        </div>
+        <div class="cup-game">
+          ${[0, 1, 2].map((cup) => `
+            <button class="cup-button" data-action="shell" data-cup="${cup}" ${disabled(state.actions < 1 || state.resources.coins < 1)} aria-label="Becher ${cup + 1} wählen">
+              <span aria-hidden="true">🥤</span><strong>Becher ${cup + 1}</strong>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderQuestCard(quest) {
+  const progress = Math.min(quest.progress, quest.requirement.value);
+  return `
+    <article class="quest-card ${quest.claimed ? 'claimed' : ''} ${quest.complete && !quest.claimed ? 'ready' : ''}">
+      <div class="quest-marker" aria-hidden="true">${quest.claimed ? '✓' : quest.complete ? '!' : '📜'}</div>
+      <div class="quest-copy"><h3>${quest.title}</h3><p>${quest.description}</p><strong>Belohnung: ${quest.rewardText}</strong></div>
+      <div class="quest-progress"><span>${progress}/${quest.requirement.value}</span><button class="button small primary" data-action="claim-quest" data-id="${quest.id}" ${disabled(!quest.unlocked || !quest.complete || quest.claimed)}>${quest.claimed ? 'Abgeholt' : 'Belohnung'}</button></div>
+    </article>
+  `;
+}
+
+function renderQuests() {
+  const chapters = getChapters(state);
+  const claimedQuests = chapters.flatMap((chapter) => chapter.quests).filter((quest) => quest.claimed).length;
+  return `
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">Fünf Kapitel, eine Dorfgeschichte</p><h2>Deine Kapitel</h2></div><span class="house-badge">⭐ ${state.points.balance} Dorfpunkte</span></div>
+      <p class="panel-intro">Schließe alle Quests eines Kapitels ab, um das nächste freizuschalten. Die Kapitelprämie erhältst du automatisch. <strong>${claimedQuests}/10 Quests abgeschlossen.</strong></p>
+      <div class="chapter-list">
+        ${chapters.map((chapter) => `
+          <section class="chapter-card ${chapter.completed ? 'completed' : ''} ${!chapter.unlocked ? 'locked' : ''}">
+            <header class="chapter-header">
+              <div class="chapter-number" aria-hidden="true">${chapter.completed ? '✓' : chapter.unlocked ? chapter.number : '🔒'}</div>
+              <div><p class="eyebrow">Kapitel ${chapter.number}</p><h3>${chapter.title}</h3><p>${chapter.description}</p></div>
+              <span class="house-badge">${chapter.completed ? '✓ Abgeschlossen' : chapter.unlocked ? `${chapter.quests.filter((quest) => quest.claimed).length}/${chapter.quests.length} Quests` : 'Gesperrt'}</span>
+            </header>
+            ${chapter.unlocked ? `
+              <div class="quest-list">${chapter.quests.map(renderQuestCard).join('')}</div>
+              <div class="chapter-reward"><strong>Kapitelprämie:</strong> ${chapter.rewardText} ${chapter.completed ? '· ✓ Erhalten' : ''}</div>
+            ` : `<p class="chapter-lock">🔒 ${chapter.lockedText}</p>`}
+          </section>
+        `).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function renderRewards() {
+  return `
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">Deine Punkte werden zu etwas Besonderem</p><h2>Prämienladen</h2></div><span class="house-badge">⭐ ${state.points.balance} verfügbar</span></div>
+      <p class="panel-intro">Sammle Dorfpunkte durch Quests, Kapitelabschlüsse, je 10 gesammelte Rohstoffe und Tavernensiege. Insgesamt verdient: <strong>${state.points.earned} Punkte</strong>.</p>
+      <div class="reward-grid">
+        ${REWARDS.map((reward) => {
+          const owned = state.rewards.owned.includes(reward.id);
+          const unavailable = !reward.repeatable && owned;
+          return `
+            <article class="reward-card ${unavailable ? 'owned' : ''}">
+              <span class="reward-icon" aria-hidden="true">${reward.icon}</span>
+              <h3>${reward.name}</h3>
+              <p>${reward.description}</p>
+              <div class="reward-cost">⭐ ${reward.cost} ${reward.cost === 1 ? 'Dorfpunkt' : 'Dorfpunkte'}</div>
+              <button class="button ${unavailable ? 'secondary' : 'primary'}" data-action="redeem-reward" data-id="${reward.id}" ${disabled(unavailable || state.points.balance < reward.cost)}>${unavailable ? '✓ Eingelöst' : 'Prämie einlösen'}</button>
+            </article>
+          `;
+        }).join('')}
+      </div>
+      <div class="profile-summary">
+        <strong>Deine aktiven Prämien</strong>
+        <span>🏅 Titel: ${escapeHtml(state.rewards.title)}</span>
+        <span>🎨 Farbmotiv: ${state.rewards.color === 'sunset' ? 'Sonnenuntergang' : 'Standard'}</span>
+        <span>🏮 Dekorationen: ${state.rewards.decorations.length}</span>
+        <span>✨ Bonusaktionen pro Tag: ${state.rewards.bonusActions}</span>
+      </div>
+    </section>
+  `;
+}
+
+function renderLog() {
+  return `
+    <section class="panel log-panel">
+      <div class="section-heading"><div><p class="eyebrow">Was bisher geschah</p><h2>Dorfchronik</h2></div></div>
+      <ol class="log-list">
+        ${state.log.slice(-8).reverse().map((entry) => `<li><span>Tag ${entry.day}</span><p>${escapeHtml(entry.message)}</p></li>`).join('')}
+      </ol>
+    </section>
+  `;
+}
+
+function renderActiveTab() {
+  if (activeTab === 'house') return renderHouse();
+  if (activeTab === 'market') return renderMarket();
+  if (activeTab === 'tavern') return renderTavern();
+  if (activeTab === 'quests') return renderQuests();
+  if (activeTab === 'rewards') return renderRewards();
+  return renderVillage();
+}
+
+function renderGame() {
+  return `
+    <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+    <div class="game-shell ${state.rewards.color === 'sunset' ? 'theme-sunset' : ''}">
+      <header class="topbar">
+        <div class="brand"><span aria-hidden="true">🏡</span><div><strong>Dorfpfad</strong><small>Ein Dorf. Deine Geschichte.</small></div></div>
+        <div class="day-chip">Tag <strong>${state.day}</strong><span>•</span><strong>${state.actions}/${getMaxActions(state)}</strong> Aktionen</div>
+        <div class="points-chip" title="Dorfpunkte für den Prämienladen">⭐ <strong>${state.points.balance}</strong> Punkte</div>
+        <button class="button small ghost" data-action="reset">Neues Spiel</button>
+      </header>
+      ${renderResources()}
+      ${renderNeeds()}
+      ${renderTabs()}
+      ${renderNotice()}
+      <main class="content" id="main-content">${renderActiveTab()}</main>
+      <div class="content">${renderLog()}</div>
+      <footer>Ein eigenständiger Prototyp mit originaler Comic-Grafik · Spielstand lokal im Browser</footer>
+    </div>
+  `;
+}
+
+function render() {
+  app.innerHTML = state ? renderGame() : renderStart();
+}
+
+app.addEventListener('submit', (event) => {
+  if (event.target.id !== 'start-form') return;
+  event.preventDefault();
+  const data = new FormData(event.target);
+  try {
+    state = createInitialState(String(data.get('name') ?? ''), String(data.get('profession') ?? ''));
+    activeTab = 'village';
+    const saved = saveGame();
+    showNotice(
+      saved ? 'Dein Abenteuer beginnt. Viel Spaß in Dorfpfad!' : 'Das Abenteuer beginnt, aber der lokale Spielstand konnte nicht gespeichert werden.',
+      saved ? 'success' : 'error'
+    );
+  } catch (error) {
+    showNotice(errorMessage(error), 'error');
+  }
+});
+
+app.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || button.disabled) return;
+  const action = button.dataset.action;
+
+  if (action === 'tab') {
+    activeTab = button.dataset.tab;
+    notice = null;
+    render();
+    return;
+  }
+  if (action === 'select-spot') {
+    selectedSpot = button.dataset.spot;
+    notice = null;
+    render();
+    return;
+  }
+  if (action === 'reset') {
+    if (!window.confirm('Möchtest du wirklich ein neues Spiel beginnen? Der aktuelle lokale Spielstand wird gelöscht.')) return;
+    try {
+      localStorage.removeItem(SAVE_KEY);
+      localStorage.removeItem(LEGACY_SAVE_KEY);
+    } catch {
+      showNotice('Der lokale Spielstand konnte nicht gelöscht werden.', 'error');
+      return;
+    }
+    state = null;
+    activeTab = 'village';
+    notice = null;
+    window.clearTimeout(noticeTimer);
+    render();
+    return;
+  }
+
+  try {
+    if (action === 'gather') applyResult(gather(state, selectedSpot));
+    if (action === 'cook') applyResult(cookMeal(state));
+    if (action === 'rest') applyResult(rest(state));
+    if (action === 'end-day') applyResult(endDay(state));
+    if (action === 'buy-upgrade') applyResult(buyUpgrade(state, button.dataset.id));
+    if (action === 'trade') applyResult(trade(state, button.dataset.resource, button.dataset.direction));
+    if (action === 'shell') applyResult(playShellGame(state, Number(button.dataset.cup)));
+    if (action === 'claim-quest') applyResult(claimQuest(state, button.dataset.id));
+    if (action === 'redeem-reward') applyResult(redeemReward(state, button.dataset.id));
+  } catch (error) {
+    showNotice(errorMessage(error), 'error');
+  }
+});
+
+render();
+
+})();
+</script>
+  </body>
+</html>

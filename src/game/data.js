@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 export const BASE_ACTIONS = 6;
 
 export const RESOURCES = {
@@ -116,41 +116,177 @@ export const QUESTS = [
     title: 'Der Wald ruft',
     description: 'Sammle insgesamt 5 Holz für die ersten Reparaturen im Dorf.',
     requirement: { stat: 'woodGathered', value: 5 },
-    rewards: { coins: 8, needs: { fun: 5 } },
-    rewardText: '8 Münzen und 5 Spaß'
+    rewards: { coins: 8, points: 3, needs: { fun: 5 } },
+    rewardText: '8 Münzen, 3 Dorfpunkte und 5 Spaß'
   },
   {
     id: 'erstes-essen',
     title: 'Etwas Warmes',
     description: 'Koche deine erste Mahlzeit zu Hause.',
     requirement: { stat: 'mealsCooked', value: 1 },
-    rewards: { coins: 6, resources: { wood: 2 } },
-    rewardText: '6 Münzen und 2 Holz'
+    rewards: { coins: 6, points: 3, resources: { wood: 2 } },
+    rewardText: '6 Münzen, 2 Holz und 3 Dorfpunkte'
   },
   {
     id: 'erstes-upgrade',
     title: 'Ein echtes Zuhause',
     description: 'Baue eine beliebige Erweiterung für dein Haus.',
     requirement: { stat: 'upgradesBought', value: 1 },
-    rewards: { coins: 10, needs: { energy: 10 } },
-    rewardText: '10 Münzen und 10 Energie'
+    rewards: { coins: 10, points: 4, needs: { energy: 10 } },
+    rewardText: '10 Münzen, 4 Dorfpunkte und 10 Energie'
+  },
+  {
+    id: 'heimwerker',
+    title: 'Heimwerker mit Herz',
+    description: 'Baue insgesamt 3 Hauserweiterungen.',
+    requirement: { stat: 'upgradesBought', value: 3 },
+    rewards: { coins: 12, points: 5 },
+    rewardText: '12 Münzen und 5 Dorfpunkte'
   },
   {
     id: 'handelstalent',
     title: 'Handelstalent',
     description: 'Schließe 3 Geschäfte auf dem Marktplatz ab.',
     requirement: { stat: 'trades', value: 3 },
-    rewards: { coins: 5, resources: { grain: 3 } },
-    rewardText: '5 Münzen und 3 Getreide'
+    rewards: { coins: 5, points: 3, resources: { grain: 3 } },
+    rewardText: '5 Münzen, 3 Getreide und 3 Dorfpunkte'
+  },
+  {
+    id: 'handelprofi',
+    title: 'Der Marktplatz kennt dich',
+    description: 'Schließe insgesamt 8 Geschäfte ab.',
+    requirement: { stat: 'trades', value: 8 },
+    rewards: { coins: 10, points: 6 },
+    rewardText: '10 Münzen und 6 Dorfpunkte'
   },
   {
     id: 'glueckskobold',
     title: 'Der Glückskobold',
     description: 'Gewinne einmal das Becherspiel in der Taverne.',
     requirement: { stat: 'shellGamesWon', value: 1 },
-    rewards: { coins: 8, needs: { fun: 10 } },
-    rewardText: '8 Münzen und 10 Spaß'
+    rewards: { coins: 8, points: 4, needs: { fun: 10 } },
+    rewardText: '8 Münzen, 4 Dorfpunkte und 10 Spaß'
+  },
+  {
+    id: 'koboldlegende',
+    title: 'Koboldlegende',
+    description: 'Gewinne insgesamt 4 Becherspiele.',
+    requirement: { stat: 'shellGamesWon', value: 4 },
+    rewards: { coins: 12, points: 8 },
+    rewardText: '12 Münzen und 8 Dorfpunkte'
+  },
+  {
+    id: 'rohstoffmeister',
+    title: 'Meister des Flüsterwalds',
+    description: 'Sammle insgesamt 25 Holz.',
+    requirement: { stat: 'woodGathered', value: 25 },
+    rewards: { points: 6, resources: { ore: 5 } },
+    rewardText: '5 Erz und 6 Dorfpunkte'
+  },
+  {
+    id: 'dorflegende',
+    title: 'Die Dorflegende',
+    description: 'Hole insgesamt 9 Questbelohnungen ab und vollende damit dein Dorfabenteuer.',
+    requirement: { stat: 'claimedQuests', value: 9 },
+    rewards: { coins: 25, points: 12 },
+    rewardText: '25 Münzen und 12 Dorfpunkte'
   }
 ];
 
 export const QUEST_MAP = Object.fromEntries(QUESTS.map((quest) => [quest.id, quest]));
+
+export const CHAPTERS = [
+  {
+    id: 'ankunft',
+    number: 1,
+    title: 'Ankunft in Dorfpfad',
+    description: 'Die ersten Schritte in deinem neuen Zuhause.',
+    questIds: ['erstes-holz', 'erstes-essen'],
+    reward: { points: 5, coins: 5 },
+    rewardText: '5 Dorfpunkte und 5 Münzen'
+  },
+  {
+    id: 'zuhause',
+    number: 2,
+    title: 'Ein Zuhause entsteht',
+    description: 'Aus vier Wänden wird ein richtiges Zuhause.',
+    questIds: ['erstes-upgrade', 'heimwerker'],
+    reward: { points: 6, coins: 6 },
+    rewardText: '6 Dorfpunkte und 6 Münzen'
+  },
+  {
+    id: 'markttag',
+    number: 3,
+    title: 'Großer Markttag',
+    description: 'Der Dorfmarkt wird zu deinem zweiten Zuhause.',
+    questIds: ['handelstalent', 'handelprofi'],
+    reward: { points: 6, coins: 8 },
+    rewardText: '6 Dorfpunkte und 8 Münzen'
+  },
+  {
+    id: 'koboldnaechte',
+    number: 4,
+    title: 'Die Koboldnächte',
+    description: 'In der Taverne wird aus Glück eine echte Legende.',
+    questIds: ['glueckskobold', 'koboldlegende'],
+    reward: { points: 8, coins: 10 },
+    rewardText: '8 Dorfpunkte und 10 Münzen'
+  },
+  {
+    id: 'dorflegende',
+    number: 5,
+    title: 'Die Dorflegende',
+    description: 'Deine Taten werden noch lange im Dorf erzählt.',
+    questIds: ['rohstoffmeister', 'dorflegende'],
+    reward: { points: 10, coins: 15 },
+    rewardText: '10 Dorfpunkte und 15 Münzen'
+  }
+];
+
+export const CHAPTER_MAP = Object.fromEntries(CHAPTERS.map((chapter) => [chapter.id, chapter]));
+
+export const REWARDS = [
+  {
+    id: 'titel-dorffreund',
+    name: 'Titel: Dorffreund',
+    icon: '🏅',
+    description: 'Ein freundlicher Titel, der direkt unter deinem Namen erscheint.',
+    cost: 5,
+    effect: { title: 'Dorffreund' }
+  },
+  {
+    id: 'farbe-sonnenuntergang',
+    name: 'Farbmotiv: Sonnenuntergang',
+    icon: '🎨',
+    description: 'Warmes Orange und zartes Rosa für dein Dorf und dein Zuhause.',
+    cost: 8,
+    effect: { color: 'sunset' }
+  },
+  {
+    id: 'deko-glueckslaterne',
+    name: 'Deko: Glückslaterne',
+    icon: '🏮',
+    description: 'Eine leuchtende Laterne als dauerhafte Dekoration deines Hauses.',
+    cost: 10,
+    effect: { decoration: 'lantern' }
+  },
+  {
+    id: 'kraeutertee',
+    name: 'Kräutertee',
+    icon: '🍵',
+    description: 'Sofort 25 Energie. Diese Prämie kann beliebig oft eingelöst werden.',
+    cost: 4,
+    repeatable: true,
+    effect: { energy: 25 }
+  },
+  {
+    id: 'bonus-aktion',
+    name: 'Zeitgeschenk',
+    icon: '✨',
+    description: 'Dauerhaft 1 zusätzliche Aktion pro Tag und sofort 1 Bonusaktion.',
+    cost: 18,
+    effect: { bonusActions: 1 }
+  }
+];
+
+export const REWARD_MAP = Object.fromEntries(REWARDS.map((reward) => [reward.id, reward]));

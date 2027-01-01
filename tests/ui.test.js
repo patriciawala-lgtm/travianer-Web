@@ -60,7 +60,7 @@ test('renders and wires the main game flow', async () => {
   const click = (dataset) => {
     listeners.click({ target: { closest: () => ({ dataset, disabled: false }) } });
   };
-  const savedState = () => JSON.parse(storage.get('dorfpfad-save-v1'));
+  const savedState = () => JSON.parse(storage.get('dorfpfad-save-v2'));
 
   click({ action: 'gather' });
   assert.equal(savedState().resources.wood, 7);
@@ -78,15 +78,29 @@ test('renders and wires the main game flow', async () => {
   assert.equal(savedState().resources.wood, 8);
 
   click({ action: 'tab', tab: 'quests' });
+  assert.match(app.innerHTML, /Kapitel 1/);
   click({ action: 'claim-quest', id: 'erstes-holz' });
   assert.equal(savedState().resources.coins, 14);
+  assert.equal(savedState().points.balance, 3);
   assert.deepEqual(savedState().claimedQuests, ['erstes-holz']);
+
+  click({ action: 'claim-quest', id: 'erstes-essen' });
+  assert.equal(savedState().points.balance, 11);
+  assert.deepEqual(savedState().claimedChapters, ['ankunft']);
+
+  click({ action: 'tab', tab: 'rewards' });
+  assert.match(app.innerHTML, /Prämienladen/);
+  click({ action: 'redeem-reward', id: 'titel-dorffreund' });
+  assert.equal(savedState().points.balance, 6);
+  assert.equal(savedState().rewards.title, 'Dorffreund');
+  assert.match(app.innerHTML, /Dorffreund/);
 
   click({ action: 'end-day' });
   assert.equal(savedState().day, 2);
   assert.equal(savedState().actions, 6);
 
   click({ action: 'reset' });
+  assert.equal(storage.has('dorfpfad-save-v2'), false);
   assert.equal(storage.has('dorfpfad-save-v1'), false);
   assert.match(app.innerHTML, /Abenteuer starten/);
 });

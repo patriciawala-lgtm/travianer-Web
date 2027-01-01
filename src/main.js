@@ -4,6 +4,7 @@ import {
   PROFESSIONS,
   PROFESSION_MAP,
   RESOURCES,
+  REWARDS,
   UPGRADES
 } from './game/data.js';
 import {
@@ -14,22 +15,26 @@ import {
   createInitialState,
   endDay,
   gather,
+  getChapters,
   getGatherYield,
   getMaxActions,
   getQuests,
-  isValidState,
+  migrateState,
   playShellGame,
+  redeemReward,
   rest,
   trade
 } from './game/engine.js';
 
-const SAVE_KEY = 'dorfpfad-save-v1';
+const SAVE_KEY = 'dorfpfad-save-v2';
+const LEGACY_SAVE_KEY = 'dorfpfad-save-v1';
 const TABS = [
   { id: 'village', label: 'Dorf', icon: '🏘️' },
   { id: 'house', label: 'Zuhause', icon: '🏠' },
   { id: 'market', label: 'Markt', icon: '⚖️' },
   { id: 'tavern', label: 'Taverne', icon: '🍺' },
-  { id: 'quests', label: 'Quests', icon: '📜' }
+  { id: 'quests', label: 'Kapitel', icon: '📜' },
+  { id: 'rewards', label: 'Prämien', icon: '🎁' }
 ];
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
 
@@ -50,11 +55,16 @@ function disabled(condition) {
 
 function loadGame() {
   try {
-    const saved = localStorage.getItem(SAVE_KEY);
+    const saved = localStorage.getItem(SAVE_KEY) ?? localStorage.getItem(LEGACY_SAVE_KEY);
     if (!saved) return null;
-    const parsed = JSON.parse(saved);
-    if (isValidState(parsed)) return parsed;
+    const migrated = migrateState(JSON.parse(saved));
+    if (migrated) {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(migrated));
+      localStorage.removeItem(LEGACY_SAVE_KEY);
+      return migrated;
+    }
     localStorage.removeItem(SAVE_KEY);
+    localStorage.removeItem(LEGACY_SAVE_KEY);
   } catch {
     return null;
   }
@@ -105,7 +115,7 @@ function renderStart() {
         <div class="start-logo" aria-hidden="true">🏡</div>
         <p class="eyebrow">Ein eigenständiges Dorfabenteuer</p>
         <h1>Dorfpfad</h1>
-        <p class="start-intro">Eine kleine Erbschaft, ein verschlafenes Dorf und jede Menge Möglichkeiten: Baue dir ein Zuhause, finde deinen Beruf und schreibe deine eigene Dorfchronik.</p>
+        <p class="start-intro">Eine kleine Erbschaft, ein verschlafenes Dorf und fünf Kapitel voller Möglichkeiten: Baue dir ein Zuhause, sammle Dorfpunkte und schreibe deine eigene Dorflegende.</p>
         ${renderNotice()}
         <form id="start-form" class="start-form">
           <label class="field-label" for="player-name">Wie soll dich das Dorf nennen?</label>
@@ -165,7 +175,7 @@ function renderNeeds() {
 }
 
 function renderTabs() {
-  const readyQuests = getQuests(state).filter((quest) => quest.complete && !quest.claimed).length;
+  const readyQuests = getQuests(state).filter((quest) => quest.unlocked && quest.complete && !quest.claimed).length;
   return `
     <nav class="tab-bar" aria-label="Spielbereiche">
       ${TABS.map((tab) => `
@@ -221,6 +231,7 @@ function renderVillage() {
       <div>
         <p class="eyebrow">Tag ${state.day} in Dorfpfad</p>
         <h2>Willkommen, ${escapeHtml(state.player.name)}!</h2>
+        <span class="title-badge">🏅 ${escapeHtml(state.rewards.title)}</span>
         <p>Als ${PROFESSION_MAP[state.player.profession].name} hast du heute ${state.actions} von ${getMaxActions(state)} Aktionen. Was möchtest du erleben?</p>
       </div>
       <button class="button secondary" data-action="end-day">🌙 Tag beenden</button>
@@ -260,7 +271,7 @@ function renderHouse() {
         <span class="house-badge">🏠 ${state.house.upgrades.length}/4 Erweiterungen</span>
       </div>
       <div class="house-actions">
-        <div class="house-portrait" aria-hidden="true">🏡</div>
+        <div class="house-portrait" aria-hidden="true">${state.rewards.decorations.includes('lantern') ? '🏡🏮' : '🏡'}</div>
         <div><h3>Erst gemütlich, dann groß.</h3><p>Koche mit 2 Getreide oder gönne dir eine Pause. Erweiterungen bringen dauerhafte Vorteile.</p></div>
         <div class="button-row">
           <button class="button primary" data-action="cook" ${disabled(state.actions < 1 || state.resources.grain < 2)}>🍲 Kochen · 1 Aktion</button>
@@ -317,7 +328,7 @@ function renderTavern() {
         <div class="tavern-copy">
           <span class="tavern-icon" aria-hidden="true">🧙</span>
           <h3>Der Glückskobold und die drei Becher</h3>
-          <p>Unter einem Becher versteckt sich ein frecher Glückskobold. Setze 1 Münze und 1 Aktion. Errätst du seinen Becher, erhältst du 3 Münzen und 12 Spaß. Auch ein Fehlversuch bringt 4 Spaß.</p>
+          <p>Unter einem Becher versteckt sich ein frecher Glückskobold. Setze 1 Münze und 1 Aktion. Errätst du seinen Becher, erhältst du 3 Münzen, 12 Spaß und 1 Dorfpunkt. Auch ein Fehlversuch bringt 4 Spaß.</p>
           <p><strong>Gespielt:</strong> ${state.stats.shellGamesPlayed} · <strong>Gewonnen:</strong> ${state.stats.shellGamesWon}</p>
         </div>
         <div class="cup-game">
@@ -332,22 +343,69 @@ function renderTavern() {
   `;
 }
 
+function renderQuestCard(quest) {
+  const progress = Math.min(quest.progress, quest.requirement.value);
+  return `
+    <article class="quest-card ${quest.claimed ? 'claimed' : ''} ${quest.complete && !quest.claimed ? 'ready' : ''}">
+      <div class="quest-marker" aria-hidden="true">${quest.claimed ? '✓' : quest.complete ? '!' : '📜'}</div>
+      <div class="quest-copy"><h3>${quest.title}</h3><p>${quest.description}</p><strong>Belohnung: ${quest.rewardText}</strong></div>
+      <div class="quest-progress"><span>${progress}/${quest.requirement.value}</span><button class="button small primary" data-action="claim-quest" data-id="${quest.id}" ${disabled(!quest.unlocked || !quest.complete || quest.claimed)}>${quest.claimed ? 'Abgeholt' : 'Belohnung'}</button></div>
+    </article>
+  `;
+}
+
 function renderQuests() {
-  const quests = getQuests(state);
+  const chapters = getChapters(state);
+  const claimedQuests = chapters.flatMap((chapter) => chapter.quests).filter((quest) => quest.claimed).length;
   return `
     <section class="panel">
-      <div class="section-heading"><div><p class="eyebrow">Kleine Aufgaben, schöne Belohnungen</p><h2>Dorf-Quests</h2></div><span class="house-badge">📜 ${quests.filter((quest) => quest.claimed).length}/${quests.length} geschafft</span></div>
-      <div class="quest-list">
-        ${quests.map((quest) => {
-          const progress = Math.min(state.stats[quest.requirement.stat], quest.requirement.value);
+      <div class="section-heading"><div><p class="eyebrow">Fünf Kapitel, eine Dorfgeschichte</p><h2>Deine Kapitel</h2></div><span class="house-badge">⭐ ${state.points.balance} Dorfpunkte</span></div>
+      <p class="panel-intro">Schließe alle Quests eines Kapitels ab, um das nächste freizuschalten. Die Kapitelprämie erhältst du automatisch. <strong>${claimedQuests}/10 Quests abgeschlossen.</strong></p>
+      <div class="chapter-list">
+        ${chapters.map((chapter) => `
+          <section class="chapter-card ${chapter.completed ? 'completed' : ''} ${!chapter.unlocked ? 'locked' : ''}">
+            <header class="chapter-header">
+              <div class="chapter-number" aria-hidden="true">${chapter.completed ? '✓' : chapter.unlocked ? chapter.number : '🔒'}</div>
+              <div><p class="eyebrow">Kapitel ${chapter.number}</p><h3>${chapter.title}</h3><p>${chapter.description}</p></div>
+              <span class="house-badge">${chapter.completed ? '✓ Abgeschlossen' : chapter.unlocked ? `${chapter.quests.filter((quest) => quest.claimed).length}/${chapter.quests.length} Quests` : 'Gesperrt'}</span>
+            </header>
+            ${chapter.unlocked ? `
+              <div class="quest-list">${chapter.quests.map(renderQuestCard).join('')}</div>
+              <div class="chapter-reward"><strong>Kapitelprämie:</strong> ${chapter.rewardText} ${chapter.completed ? '· ✓ Erhalten' : ''}</div>
+            ` : `<p class="chapter-lock">🔒 ${chapter.lockedText}</p>`}
+          </section>
+        `).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function renderRewards() {
+  return `
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">Deine Punkte werden zu etwas Besonderem</p><h2>Prämienladen</h2></div><span class="house-badge">⭐ ${state.points.balance} verfügbar</span></div>
+      <p class="panel-intro">Sammle Dorfpunkte durch Quests, Kapitelabschlüsse, je 10 gesammelte Rohstoffe und Tavernensiege. Insgesamt verdient: <strong>${state.points.earned} Punkte</strong>.</p>
+      <div class="reward-grid">
+        ${REWARDS.map((reward) => {
+          const owned = state.rewards.owned.includes(reward.id);
+          const unavailable = !reward.repeatable && owned;
           return `
-            <article class="quest-card ${quest.claimed ? 'claimed' : ''} ${quest.complete && !quest.claimed ? 'ready' : ''}">
-              <div class="quest-marker" aria-hidden="true">${quest.claimed ? '✓' : quest.complete ? '!' : '📜'}</div>
-              <div class="quest-copy"><h3>${quest.title}</h3><p>${quest.description}</p><strong>Belohnung: ${quest.rewardText}</strong></div>
-              <div class="quest-progress"><span>${progress}/${quest.requirement.value}</span><button class="button small primary" data-action="claim-quest" data-id="${quest.id}" ${disabled(!quest.complete || quest.claimed)}>${quest.claimed ? 'Abgeholt' : 'Belohnung'}</button></div>
+            <article class="reward-card ${unavailable ? 'owned' : ''}">
+              <span class="reward-icon" aria-hidden="true">${reward.icon}</span>
+              <h3>${reward.name}</h3>
+              <p>${reward.description}</p>
+              <div class="reward-cost">⭐ ${reward.cost} ${reward.cost === 1 ? 'Dorfpunkt' : 'Dorfpunkte'}</div>
+              <button class="button ${unavailable ? 'secondary' : 'primary'}" data-action="redeem-reward" data-id="${reward.id}" ${disabled(unavailable || state.points.balance < reward.cost)}>${unavailable ? '✓ Eingelöst' : 'Prämie einlösen'}</button>
             </article>
           `;
         }).join('')}
+      </div>
+      <div class="profile-summary">
+        <strong>Deine aktiven Prämien</strong>
+        <span>🏅 Titel: ${escapeHtml(state.rewards.title)}</span>
+        <span>🎨 Farbmotiv: ${state.rewards.color === 'sunset' ? 'Sonnenuntergang' : 'Standard'}</span>
+        <span>🏮 Dekorationen: ${state.rewards.decorations.length}</span>
+        <span>✨ Bonusaktionen pro Tag: ${state.rewards.bonusActions}</span>
       </div>
     </section>
   `;
@@ -369,16 +427,18 @@ function renderActiveTab() {
   if (activeTab === 'market') return renderMarket();
   if (activeTab === 'tavern') return renderTavern();
   if (activeTab === 'quests') return renderQuests();
+  if (activeTab === 'rewards') return renderRewards();
   return renderVillage();
 }
 
 function renderGame() {
   return `
     <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-    <div class="game-shell">
+    <div class="game-shell ${state.rewards.color === 'sunset' ? 'theme-sunset' : ''}">
       <header class="topbar">
         <div class="brand"><span aria-hidden="true">🏡</span><div><strong>Dorfpfad</strong><small>Ein Dorf. Deine Geschichte.</small></div></div>
         <div class="day-chip">Tag <strong>${state.day}</strong><span>•</span><strong>${state.actions}/${getMaxActions(state)}</strong> Aktionen</div>
+        <div class="points-chip" title="Dorfpunkte für den Prämienladen">⭐ <strong>${state.points.balance}</strong> Punkte</div>
         <button class="button small ghost" data-action="reset">Neues Spiel</button>
       </header>
       ${renderResources()}
@@ -434,6 +494,7 @@ app.addEventListener('click', (event) => {
     if (!window.confirm('Möchtest du wirklich ein neues Spiel beginnen? Der aktuelle lokale Spielstand wird gelöscht.')) return;
     try {
       localStorage.removeItem(SAVE_KEY);
+      localStorage.removeItem(LEGACY_SAVE_KEY);
     } catch {
       showNotice('Der lokale Spielstand konnte nicht gelöscht werden.', 'error');
       return;
@@ -455,6 +516,7 @@ app.addEventListener('click', (event) => {
     if (action === 'trade') applyResult(trade(state, button.dataset.resource, button.dataset.direction));
     if (action === 'shell') applyResult(playShellGame(state, Number(button.dataset.cup)));
     if (action === 'claim-quest') applyResult(claimQuest(state, button.dataset.id));
+    if (action === 'redeem-reward') applyResult(redeemReward(state, button.dataset.id));
   } catch (error) {
     showNotice(errorMessage(error), 'error');
   }
